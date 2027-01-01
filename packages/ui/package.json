@@ -1,6 +1,6 @@
 {
   "name": "@bb-studio/ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "private": false,
   "description": "Accessible React controls and styles for Blackboard Studio and creative-tool interfaces.",

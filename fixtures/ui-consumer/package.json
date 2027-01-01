@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@bb-studio/icons": "file:./artifacts/bb-studio-icons-0.1.0.tgz",
-    "@bb-studio/ui": "file:./artifacts/bb-studio-ui-0.1.1.tgz",
+    "@bb-studio/ui": "file:./artifacts/bb-studio-ui-0.1.2.tgz",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

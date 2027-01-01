@@ -1,5 +1,5 @@
 /**
- * Browser-measured regression cases for shared field headings.
+ * Browser-measured regression cases for shared control layouts.
  *
  * Usage after the shared packages are built:
  *   pnpm --filter @bb-studio/ui test:layout
@@ -14,7 +14,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { CollapsibleSection, Field, FieldHeader, Switch } from '../dist/index.js';
+import {
+  AccentColorPicker,
+  CollapsibleSection,
+  Field,
+  FieldHeader,
+  Switch,
+} from '../dist/index.js';
 
 const uiDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const uiStyles = resolve(uiDirectory, 'dist/styles.css');
@@ -158,6 +164,28 @@ const disclosureFixtures = [180, 320, 480]
   )
   .join('\n');
 
+// The same browser viewport contains both narrow and wide palette containers.
+const accentWidths = [
+  [144, 1],
+  [295, 1],
+  [296, 2],
+  [448, 3],
+  [600, 4],
+  [752, 5],
+  [904, 6],
+];
+const accentFixtures = accentWidths
+  .map(([width]) =>
+    renderToStaticMarkup(
+      create(
+        'div',
+        { className: 'accent-fixture', style: { width } },
+        create(AccentColorPicker, { value: 'indigo', onValueChange: () => {} }),
+      ),
+    ),
+  )
+  .join('\n');
+
 const measure = String.raw`
 (function () {
   const results = [...document.querySelectorAll('.layout-fixture')].map((fixture) => {
@@ -204,7 +232,17 @@ const measure = String.raw`
       noOverflow: fixture.scrollWidth <= fixture.clientWidth + 1,
     };
   });
-  document.getElementById('layout-results').textContent = JSON.stringify({ results, disclosure });
+  const accent = [...document.querySelectorAll('.accent-fixture')].map((fixture) => {
+    const tiles = [...fixture.querySelectorAll('button')];
+    return {
+      width: fixture.clientWidth,
+      columns: new Set(tiles.map((tile) => Math.round(tile.getBoundingClientRect().left))).size,
+      noTruncation: tiles.every((tile) =>
+        [...tile.querySelectorAll('.truncate')].every((text) => text.scrollWidth <= text.clientWidth + 1)),
+      noOverflow: fixture.scrollWidth <= fixture.clientWidth + 1,
+    };
+  });
+  document.getElementById('layout-results').textContent = JSON.stringify({ results, disclosure, accent });
 })();
 `;
 
@@ -215,6 +253,7 @@ const html = [
   '</head><body>',
   fixtures,
   disclosureFixtures,
+  accentFixtures,
   '<pre id="layout-results"></pre><script>' + measure + '</script>',
   '</body></html>',
 ].join('\n');
@@ -245,7 +284,7 @@ try {
   const match = chrome.stdout.match(/<pre id="layout-results">([^<]*)<\/pre>/);
   if (!match) throw new Error('Chromium did not return field-heading layout measurements.');
 
-  const { results: measurements, disclosure } = JSON.parse(match[1]);
+  const { results: measurements, disclosure, accent } = JSON.parse(match[1]);
   const failures = [];
   for (const testCase of cases) {
     const item = measurements.find((entry) => entry.id === testCase.id);
@@ -276,14 +315,22 @@ try {
     }
   }
 
+  for (const [width, columns] of accentWidths) {
+    const item = accent.find((result) => result.width === width);
+    if (item?.columns !== columns || !item.noTruncation || !item.noOverflow) {
+      failures.push('Accent palette ' + width + 'px: ' + JSON.stringify(item));
+    }
+  }
+
   if (failures.length) {
     throw new Error(
-      'Field-heading layout failed:\n' +
+      'Shared control layout failed:\n' +
         failures.join('\n') +
         '\n' +
-        JSON.stringify({ measurements, disclosure }, null, 2),
+        JSON.stringify({ measurements, disclosure, accent }, null, 2),
     );
   }
+  process.stdout.write('Chromium accent palette: ' + accent.length + ' container widths passed.\n');
   process.stdout.write('Chromium field-heading layout: ' + cases.length + ' cases passed.\n');
   process.stdout.write(
     'Chromium disclosure hit-testing: ' + disclosure.length + ' widths passed.\n',

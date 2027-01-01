@@ -60,7 +60,10 @@ export interface AccentColorPickerProps {
 /** Shared palette selector used by application Preferences. */
 export function AccentColorPicker({ value, onValueChange }: AccentColorPickerProps) {
   return (
-    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <div
+      className="grid gap-2"
+      style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 9rem), 1fr))' }}
+    >
       {Object.keys(colors).map((color) => (
         <AccentSwatch
           key={color}
