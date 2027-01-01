@@ -35,6 +35,17 @@ const markup = renderToStaticMarkup(
     h(TextInput, { id: 'input', 'aria-label': 'Input', defaultValue: 'Value' }),
     h(TextInput, { id: 'disabled', disabled: true, 'aria-label': 'Disabled' }),
     h(TextInput, { id: 'invalid', 'aria-invalid': true, 'aria-label': 'Invalid' }),
+    h(
+      'section',
+      {
+        id: 'neutral-palette',
+        style: { display: 'flex', gap: 8, background: '#53302b', padding: 8 },
+      },
+      h(BadgeButton, { id: 'neutral-soft', tone: 'neutral' }, 'Neutral'),
+      h(BadgeButton, { id: 'neutral-raised', tone: 'neutral', variant: 'raised' }, 'Raised'),
+      h(BadgeButton, { id: 'neutral-ghost', tone: 'neutral', variant: 'ghost' }, 'Ghost'),
+      h(BadgeButton, { id: 'neutral-error', tone: 'error' }, 'Error'),
+    ),
   ),
 );
 const tmp = mkdtempSync(join(tmpdir(), 'bb-control-interactions-'));
@@ -191,6 +202,57 @@ try {
   assert.notEqual(inputFocus.image, inputHover.image);
   assert.notEqual(inputFocus.shadow, inputHover.shadow);
   assert.equal(inputFocus.outline, 'none');
+  // A filled neutral action must be achromatic even over a warm panel, and
+  // its hover must remain distinguishable. A real semantic tone stays tinted.
+  const rgba = (selector, property) =>
+    evaluate(`(() => {
+      const target = document.querySelector(${JSON.stringify(selector)});
+      const context = document.createElement('canvas').getContext('2d');
+      context.fillStyle = getComputedStyle(target)[${JSON.stringify(property)}];
+      context.fillRect(0,0,1,1);
+      return [...context.getImageData(0,0,1,1).data];
+    })()`);
+  const neutral = (color) => Math.max(...color.slice(0, 3)) - Math.min(...color.slice(0, 3)) <= 1;
+  const originalMaterial = await evaluate('document.body.className');
+  await evaluate("document.querySelector('#neutral-palette').scrollIntoView({block:'center'})");
+  for (const mode of ['dark', 'light']) {
+    if (mode === 'light') {
+      await evaluate(`(() => {
+        const root = document.documentElement;
+        for (const [key, value] of Object.entries({50:5,100:10,200:26,300:43,400:92,500:140,600:173,700:191,750:207,800:217,900:232,950:245})) {
+          root.style.setProperty('--bb-color-neutral-'+key, [value,value,value].join(' '));
+        }
+        root.style.setProperty('--bb-color-surface-1','245 245 245');
+        root.style.setProperty('--bb-color-surface-2','232 232 232');
+        root.style.setProperty('--bb-color-contrast-high','0 0 0');
+      })()`);
+    }
+    for (const material of ['solid', 'glass']) {
+      await evaluate(`document.body.className='ui-${material}'`);
+      for (const selector of ['#neutral-soft', '#neutral-raised']) {
+        for (const prop of ['backgroundColor', 'color']) {
+          const color = await rgba(selector, prop);
+          assert.ok(
+            neutral(color) && color[3] === 255,
+            `${mode}/${material} ${selector} ${prop}: ${color}`,
+          );
+        }
+        await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
+        const rest = await rgba(selector, 'backgroundColor');
+        await hover(selector);
+        const hovered = await rgba(selector, 'backgroundColor');
+        assert.ok(neutral(hovered) && hovered[3] === 255);
+        assert.notDeepEqual(hovered, rest, `${mode}/${material} hover feedback`);
+      }
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
+      assert.equal((await rgba('#neutral-ghost', 'backgroundColor'))[3], 0);
+      assert.ok(!neutral(await rgba('#neutral-error', 'backgroundColor')));
+    }
+  }
+  await evaluate(
+    `document.body.className=${JSON.stringify(originalMaterial)}; document.documentElement.removeAttribute('style')`,
+  );
+  await evaluate("document.querySelector('#input').scrollIntoView({block:'center'})");
   await send('Emulation.setEmulatedMedia', {
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
@@ -211,7 +273,7 @@ try {
   assert.equal(contrastInput.outline, 'solid');
   assert.equal(contrastInput.outlineWidth, '2px');
   process.stdout.write(
-    'Joined action geometry/hover/focus, notice header hover, input states and dialog accessibility surfaces passed.\n',
+    'Joined action geometry/hover/focus, neutral palette in dark/light and Solid/Glass, notice header hover, input states and dialog accessibility surfaces passed.\n',
   );
 } finally {
   socket?.close();

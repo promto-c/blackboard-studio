@@ -8,6 +8,8 @@ import {
   type FrameStatusTrack,
 } from './FrameStatusTracks';
 import { cn } from './cn';
+import { TOOLTIP_LAYER_CLASS } from './layerClasses';
+import { TOOLTIP_SURFACE_CLASS } from './tooltipStyles';
 
 export interface FrameSliderProps extends Omit<
   SliderProps,
@@ -233,7 +235,11 @@ export function FrameSlider({
       {hoverVisible && hoverFrame !== null && hoverPoint && renderHoverContent
         ? createPortal(
             <div
-              className="bb-frame-slider__tooltip"
+              className={cn(
+                TOOLTIP_LAYER_CLASS,
+                TOOLTIP_SURFACE_CLASS,
+                'bb-frame-slider__tooltip max-w-none rounded-md px-[7px] py-1 font-mono text-[10px] leading-tight',
+              )}
               style={{ left: hoverPoint.left, top: hoverPoint.top }}
               role="tooltip"
             >

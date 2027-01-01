@@ -180,7 +180,7 @@ describe('compile-styles.mjs', () => {
     expect(css).toMatch(
       /\.bb-inline-property-value\s*\{[^}]*color:\s*var\(--bb-inline-property-value-color\);[^}]*font-size:\s*11px;[^}]*font-weight:\s*500;[^}]*line-height:\s*1rem;/s,
     );
-    expect(css).toContain('--bb-inline-property-label-color: #929f9a;');
+    expect(css).toContain('--bb-inline-property-label-color:');
     // A single 22px compact well: 16px line height + 3px per side.
     expect(css).toMatch(
       /\.bb-inline-property-surface\s*\{[^}]*min-height:\s*1\.375rem;[^}]*padding:\s*0\.1875rem 0\.5rem;[^}]*line-height:\s*1rem;/s,
@@ -245,10 +245,10 @@ describe('compile-styles.mjs', () => {
   it('ships opt-in neutral raised BadgeButton tokens without changing solid badges', () => {
     const css = normalCss;
     for (const value of [
-      '--bb-neutral-action-raised-bg: #34383b;',
-      '--bb-neutral-action-raised-bg-hover: #404549;',
-      '--bb-neutral-action-raised-fg: #e0e3e5;',
-      '--bb-neutral-action-raised-icon: #b4bec2;',
+      '--bb-neutral-action-raised-bg:',
+      '--bb-neutral-action-raised-bg-hover:',
+      '--bb-neutral-action-raised-fg:',
+      '--bb-neutral-action-raised-icon:',
     ]) {
       expect(css).toContain(value);
     }

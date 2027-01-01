@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { FormEvent } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -100,6 +100,39 @@ describe('FrameStatusTracks', () => {
 });
 
 describe('FrameSlider', () => {
+  it('shows the shared tooltip at the pointer frame after a delay and clears it on leave', () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <FrameSlider
+          label="Frame"
+          value={20}
+          minFrame={0}
+          maxFrame={100}
+          onFrameChange={() => undefined}
+          renderHoverContent={(frame) => `Frame ${frame}`}
+          hoverDelayMs={100}
+        />,
+      );
+      const slider = screen.getByRole('slider', { name: 'Frame' });
+      vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 80, 200, 24));
+      fireEvent.pointerMove(slider, { clientX: 220, clientY: 90 });
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(100));
+      const tooltip = screen.getByRole('tooltip');
+      expect(tooltip).toHaveTextContent('Frame 60');
+      expect(tooltip).toHaveStyle({ left: '220px', top: '72px' });
+      expect(tooltip).toHaveClass('bg-gradient-to-b', 'backdrop-blur-xl');
+      fireEvent.pointerMove(slider, { clientX: 260, clientY: 90 });
+      act(() => vi.advanceTimersByTime(100));
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Frame 80');
+      fireEvent.pointerLeave(slider);
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('opt-in adaptive density expands during pointer/keyboard scrubbing and resets on release', () => {
     const onInteractionStart = vi.fn();
     const onInteractionEnd = vi.fn();

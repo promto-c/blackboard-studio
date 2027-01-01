@@ -52,22 +52,22 @@
   --bb-input-hover-edge:
     radial-gradient(
       ellipse 70% 2px at var(--bb-input-rim-x, 50%) 0%,
-      rgb(235 240 243 / calc(0.32 * var(--bb-input-rim-top-strength, 0.325))),
+      rgb(239 239 239 / calc(0.32 * var(--bb-input-rim-top-strength, 0.325))),
       transparent 100%
     ),
     radial-gradient(
       ellipse 70% 2px at var(--bb-input-rim-x, 50%) 100%,
-      rgb(232 236 240 / 0.18),
+      rgb(235 235 235 / 0.18),
       transparent 100%
     ),
     radial-gradient(
       ellipse 2px 111% at 0% 100%,
-      rgb(235 240 243 / calc(0.2 * var(--bb-input-rim-left-strength, 0.325))),
+      rgb(239 239 239 / calc(0.2 * var(--bb-input-rim-left-strength, 0.325))),
       transparent 100%
     ),
     radial-gradient(
       ellipse 2px 111% at 100% 100%,
-      rgb(235 240 243 / calc(0.2 * var(--bb-input-rim-right-strength, 0.325))),
+      rgb(239 239 239 / calc(0.2 * var(--bb-input-rim-right-strength, 0.325))),
       transparent 100%
     );
   /* Focused-hover rim ONLY: intensity 70%, radius 100%, ellipse shape 650%.
@@ -186,7 +186,7 @@
   border: 0;
   border-radius: 8px;
   background: #121212;
-  color: #e5e7eb;
+  color: rgb(var(--bb-color-neutral-200));
   backdrop-filter: none;
   box-shadow:
     inset 0 2px 4px rgb(0 0 0 / 0.28),

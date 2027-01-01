@@ -309,7 +309,7 @@
   top: 50%;
   height: var(--bb-frame-track-height);
   transform: translateY(-50%);
-  background: rgb(148 163 184 / 0.16);
+  background: rgb(var(--bb-color-neutral-400) / 0.16);
   transition: height 140ms ease-out;
 }
 
@@ -423,19 +423,9 @@
 
 .bb-frame-slider__tooltip {
   position: fixed;
-  z-index: 1200;
   transform: translate(-50%, -100%);
   pointer-events: none;
   white-space: nowrap;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 6px;
-  background: rgb(17 24 39 / 0.96);
-  padding: 4px 7px;
-  color: rgb(229 231 235);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
-  line-height: 1.25;
 }
 
 .bb-audio-transport {
@@ -535,10 +525,10 @@
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    rgb(148 163 184 / 0.38) 0%,
-    rgb(148 163 184 / 0.38) var(--slider-fill-percent, 0%),
-    rgb(148 163 184 / 0.22) var(--slider-fill-percent, 0%),
-    rgb(148 163 184 / 0.22) 100%
+    rgb(var(--bb-color-neutral-400) / 0.38) 0%,
+    rgb(var(--bb-color-neutral-400) / 0.38) var(--slider-fill-percent, 0%),
+    rgb(var(--bb-color-neutral-400) / 0.22) var(--slider-fill-percent, 0%),
+    rgb(var(--bb-color-neutral-400) / 0.22) 100%
   );
   content: '';
   pointer-events: none;
@@ -560,7 +550,7 @@
   border-radius: 999px;
   background: rgb(var(--bb-color-accent-400));
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.7),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.7),
     0 0 8px rgb(var(--bb-color-accent-400) / 0.75);
   transition:
     transform 120ms ease,
@@ -571,13 +561,13 @@
 .glass-slider:hover::-webkit-slider-thumb {
   background: rgb(var(--bb-color-accent-300));
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.75),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.75),
     0 0 10px rgb(var(--bb-color-accent-300) / 0.85);
 }
 
 .glass-slider:active::-webkit-slider-thumb {
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.8),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.8),
     0 0 12px rgb(var(--bb-color-accent-300) / 0.95);
 }
 
@@ -588,7 +578,7 @@
   border-radius: 999px;
   background: rgb(var(--bb-color-accent-400));
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.7),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.7),
     0 0 8px rgb(var(--bb-color-accent-400) / 0.75);
   cursor: inherit;
   transition:
@@ -600,13 +590,13 @@
 .glass-slider:hover::-moz-range-thumb {
   background: rgb(var(--bb-color-accent-300));
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.75),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.75),
     0 0 10px rgb(var(--bb-color-accent-300) / 0.85);
 }
 
 .glass-slider:active::-moz-range-thumb {
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.8),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.8),
     0 0 12px rgb(var(--bb-color-accent-300) / 0.95);
 }
 
@@ -623,11 +613,11 @@
 }
 
 .bb-range-slider__track {
-  background: rgb(148 163 184 / 0.22);
+  background: rgb(var(--bb-color-neutral-400) / 0.22);
 }
 
 .bb-range-slider__selection {
-  background: rgb(148 163 184 / 0.38);
+  background: rgb(var(--bb-color-neutral-400) / 0.38);
 }
 
 .bb-range-slider[data-custom-track='true'] .bb-range-slider__selection {
@@ -641,7 +631,7 @@
   border-radius: 999px;
   background: rgb(var(--bb-color-accent-400));
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.7),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.7),
     0 0 8px rgb(var(--bb-color-accent-400) / 0.75);
   transition:
     transform 120ms ease,
@@ -652,21 +642,21 @@
 .bb-range-slider__handle:hover .bb-range-slider__handle-marker {
   background: rgb(var(--bb-color-accent-300));
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.75),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.75),
     0 0 10px rgb(var(--bb-color-accent-300) / 0.85);
 }
 
 .bb-range-slider__handle:active .bb-range-slider__handle-marker {
   box-shadow:
-    0 0 0 1px rgb(5 10 16 / 0.8),
+    0 0 0 1px rgb(var(--bb-color-neutral-950) / 0.8),
     0 0 12px rgb(var(--bb-color-accent-300) / 0.95);
 }
 
 .glass-slider-overflow::before {
   background: linear-gradient(
     to right,
-    rgb(148 163 184 / 0.38) 0%,
-    rgb(148 163 184 / 0.38) calc(var(--slider-fill-percent, 0%) - 4%),
+    rgb(var(--bb-color-neutral-400) / 0.38) 0%,
+    rgb(var(--bb-color-neutral-400) / 0.38) calc(var(--slider-fill-percent, 0%) - 4%),
     rgb(var(--bb-color-accent-300) / 0.65) calc(var(--slider-fill-percent, 0%) - 4%),
     rgb(var(--bb-color-accent-400) / 0.55) var(--slider-fill-percent, 0%),
     rgb(var(--bb-color-accent-400) / 0.55) 100%
@@ -739,7 +729,11 @@
 [data-component-style='glass'] .bb-toggle-thumb {
   background:
     radial-gradient(72% 65% at 30% 18%, rgb(255 255 255 / 0.96), transparent 72%),
-    rgb(206 210 212 / 0.94);
+    color-mix(
+      in srgb,
+      color-mix(in srgb, rgb(var(--bb-color-neutral-300)) 94%, rgb(var(--bb-color-neutral-400))) 94%,
+      transparent
+    );
   backdrop-filter: blur(5px) saturate(130%);
   box-shadow:
     inset 0 1px 1px rgb(255 255 255 / 0.9),

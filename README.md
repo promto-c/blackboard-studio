@@ -13,15 +13,15 @@ included in this repository and is not currently open source.
 The application is composed from reusable libraries. UI builds on Icons, while
 the computational and file-format libraries remain independently usable.
 
-| Package                                                                                          | Purpose                                      | Status                                                       |
-| ------------------------------------------------------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------ |
-| [@bb-studio/icons](packages/icons/README.md)                                                     | Tree-shakeable React icons                   | In this repository, MIT; [npm](https://www.npmjs.com/package/@bb-studio/icons) release pending                 |
-| [@bb-studio/ui](packages/ui/README.md)                                                           | Accessible controls, themes and compiled CSS | In this repository, MIT; [npm](https://www.npmjs.com/package/@bb-studio/ui) release pending                 |
-| [@bb-studio/gpu-inference](https://github.com/promto-c/gpu-inference)                            | GPU inference                                | Separate open-source project, Apache-2.0; published on npm   |
-| [@bb-studio/exr](https://github.com/promto-c/exr-lab)                                            | EXR image handling                           | Separate open-source project, MIT; published on npm          |
-| [@bb-studio/ocio](https://github.com/promto-c/ocio-js)                                           | Color management                             | Separate open-source project, BSD-3-Clause; published on npm |
-| Renderer, media, color, types, editor controls, tracking, data, interchange and engine libraries | Application foundations                      | Internal; not included                                       |
-| Blackboard Studio application                                                                    | Creative-tool interface                      | Application source not included                              |
+| Package                                                                                          | Purpose                                      | Status                                                                                   |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [@bb-studio/icons](packages/icons/README.md)                                                     | Tree-shakeable React icons                   | In this repository, MIT; [npm](https://www.npmjs.com/package/@bb-studio/icons) published |
+| [@bb-studio/ui](packages/ui/README.md)                                                           | Accessible controls, themes and compiled CSS | In this repository, MIT; [npm](https://www.npmjs.com/package/@bb-studio/ui) published    |
+| [@bb-studio/gpu-inference](https://github.com/promto-c/gpu-inference)                            | GPU inference                                | Separate open-source project, Apache-2.0; published on npm                               |
+| [@bb-studio/exr](https://github.com/promto-c/exr-lab)                                            | EXR image handling                           | Separate open-source project, MIT; published on npm                                      |
+| [@bb-studio/ocio](https://github.com/promto-c/ocio-js)                                           | Color management                             | Separate open-source project, BSD-3-Clause; published on npm                             |
+| Renderer, media, color, types, editor controls, tracking, data, interchange and engine libraries | Application foundations                      | Internal; not included                                                                   |
+| Blackboard Studio application                                                                    | Creative-tool interface                      | Application source not included                                                          |
 
 Applications can consume Icons directly or use UI. Published computational and
 file-format packages have their own repositories and are not vendored here.

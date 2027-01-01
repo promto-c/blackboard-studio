@@ -1,12 +1,28 @@
-/* Canonical feedback palette: base tones are HEX, accent follows the active theme. */
+/* Neutral feedback follows the active theme; semantic tones retain their own palette. */
 :root {
-  --bb-neutral-bg: #28282b;
-  --bb-neutral-fg: #d2d2d7;
+  --bb-neutral-bg: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-800)) 80%,
+    rgb(var(--bb-color-neutral-750))
+  );
+  --bb-neutral-fg: rgb(var(--bb-color-neutral-300));
   /* Opt-in, slightly raised neutral action; distinct from static neutral badges. */
-  --bb-neutral-action-raised-bg: #34383b;
-  --bb-neutral-action-raised-bg-hover: #404549;
-  --bb-neutral-action-raised-fg: #e0e3e5;
-  --bb-neutral-action-raised-icon: #b4bec2;
+  --bb-neutral-action-raised-bg: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-750)) 60%,
+    rgb(var(--bb-color-neutral-700))
+  );
+  --bb-neutral-action-raised-bg-hover: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-700)) 80%,
+    rgb(var(--bb-color-neutral-600))
+  );
+  --bb-neutral-action-raised-fg: rgb(var(--bb-color-neutral-200));
+  --bb-neutral-action-raised-icon: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-300)),
+    rgb(var(--bb-color-neutral-400))
+  );
   /* Shared low-emphasis action treatments, independent of panel material. */
   --bb-badge-ghost-hover-bg: rgb(255 255 255 / 0.06);
   --bb-badge-dashed-bg: rgb(255 255 255 / 0.015);
@@ -14,8 +30,12 @@
   --bb-badge-dashed-outline: rgb(255 255 255 / 0.12);
   --bb-badge-dashed-outline-hover: rgb(255 255 255 / 0.18);
   --bb-badge-dashed-outline-focus: rgb(255 255 255 / 0.24);
-  --bb-neutral-subdued-bg: #242123;
-  --bb-neutral-subdued-fg: #e5e5e5;
+  --bb-neutral-subdued-bg: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-800)) 85%,
+    rgb(var(--bb-color-neutral-900))
+  );
+  --bb-neutral-subdued-fg: rgb(var(--bb-color-neutral-200));
   --bb-success-bg: #1f2b26;
   --bb-success-fg: #c4dcca;
   --bb-warning-bg: #30261e;
@@ -43,7 +63,7 @@
   /* Toasts share compensated color, not the embedded notice opacity lifecycle. */
   --bb-toast-surface-alpha: 40%;
   --bb-toast-surface-hover-alpha: 60%;
-  /* Neutral recessed depth has its own canonical color, not the warning tone. */
+  /* Explicit warm recessed treatment, separate from neutral defaults. */
   --bb-recessed-warm-bg: #211f1d;
   /* Surface opacity is independent from the elevation shadow and is inherited
    * from an explicit blurred-parent context when appropriate. */

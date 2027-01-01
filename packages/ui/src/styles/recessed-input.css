@@ -3,7 +3,7 @@
 :is(.bb-recessed-number-surface, .bb-recessed-multiline-surface, .bb-recessed-panel-surface) {
   border: 0;
   border-radius: 8px;
-  color: #e5e7eb;
+  color: rgb(var(--bb-color-neutral-200));
   backdrop-filter: none;
   box-shadow:
     inset 0 2px 4px rgb(0 0 0 / var(--bb-recessed-depth-opacity, 0.28)),

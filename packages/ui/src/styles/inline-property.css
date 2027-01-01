@@ -14,8 +14,16 @@
   padding: 0.1875rem 0.5rem;
   line-height: 1rem;
   background: rgb(0 0 0 / 0.25);
-  --bb-inline-property-label-color: #929f9a;
-  --bb-inline-property-value-color: #d9e0dd;
+  --bb-inline-property-label-color: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-400)) 80%,
+    rgb(var(--bb-color-neutral-500))
+  );
+  --bb-inline-property-value-color: color-mix(
+    in srgb,
+    rgb(var(--bb-color-neutral-200)) 65%,
+    rgb(var(--bb-color-neutral-300))
+  );
   color: var(--bb-inline-property-value-color);
   box-shadow:
     inset 0 1px 2px rgb(0 0 0 / 0.24),

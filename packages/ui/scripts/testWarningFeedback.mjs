@@ -133,7 +133,7 @@ try {
       assert.equal(values[key].bg, values.notice.bg, mode + ' ' + key + ' shared warning surface');
       assert.equal(values[key].shadow, values.notice.shadow, mode + ' ' + key + ' shared depth');
     }
-    assert.equal(values.neutral.fg, 'rgb(210, 210, 215)', mode + ' neutral unchanged');
+    assert.equal(values.neutral.fg, 'rgb(212, 212, 212)', mode + ' neutral text is achromatic');
     assert.notEqual(values.progress.bg, 'rgba(0, 0, 0, 0)', mode + ' visible progress');
     assert.equal(values.message.opacity, '0.9');
     console.log(mode, values.notice.bg, values.action.fg, 'PASS');

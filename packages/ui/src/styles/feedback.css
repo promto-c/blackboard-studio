@@ -1,11 +1,24 @@
 /* Semantic colors: the React components select a tone; CSS owns presentation. */
 .bb-feedback,
 .bb-feedback-neutral-chip {
+  --feedback-glass-chroma-scale: var(--bb-glass-chroma-scale);
+  --feedback-glass-backdrop: transparent;
   --feedback-bg: var(--bb-neutral-bg);
   --feedback-fg: var(--bb-neutral-fg);
   --feedback-bg-hover: color-mix(in srgb, var(--feedback-bg) 90%, white);
   background-color: var(--feedback-bg);
   color: var(--feedback-fg);
+}
+
+/* Neutral feedback follows the theme's contrast direction. */
+.bb-feedback[data-tone='neutral'],
+.bb-feedback-neutral-chip {
+  --feedback-bg-hover: color-mix(
+    in srgb,
+    var(--feedback-bg) 90%,
+    rgb(var(--bb-color-contrast-high))
+  );
+  --feedback-glass-chroma-scale: 0;
 }
 
 /* Shared darker neutral treatment for recovery and diagnostic groups. */
@@ -253,7 +266,7 @@
   --feedback-surface-hover-bg: color-mix(
     in srgb,
     var(--feedback-glass-hover-tint) var(--bb-glass-hover-alpha),
-    transparent
+    var(--feedback-glass-backdrop, transparent)
   );
   --bb-recessed-panel-warm-bg: color-mix(
     in srgb,
@@ -262,12 +275,23 @@
   );
 }
 
+/* A filled neutral action appears neutral even on a colored application backdrop.
+ * Keep the Glass lightness blend and hover intensity; don't inherit incidental backdrop hue.
+ * Ghost/dashed actions and explicitly translucent feedback surfaces retain their material. */
+:is(.bb-badge-button, .bb-action-group)[data-tone='neutral'] {
+  --feedback-glass-backdrop: color-mix(
+    in srgb,
+    rgb(var(--bb-color-surface-1)) 90%,
+    rgb(var(--bb-color-surface-2))
+  );
+}
+
 /* Glass/auto notices use the common tint; floating toast opacity is independent. */
 :is(.bb-feedback[data-surface='glass'], body.ui-glass .bb-feedback[data-surface='auto']) {
   background-color: color-mix(
     in srgb,
     var(--feedback-glass-tint) var(--bb-glass-surface-alpha),
-    transparent
+    var(--feedback-glass-backdrop, transparent)
   );
 }
 
@@ -280,10 +304,12 @@
     .bb-toast-surface
   ) {
     --feedback-glass-tint: oklch(
-      from var(--feedback-glass-base-tint) l calc(c * var(--bb-glass-chroma-scale)) h
+      from var(--feedback-glass-base-tint) l
+        calc(c * var(--feedback-glass-chroma-scale, var(--bb-glass-chroma-scale))) h
     );
     --feedback-glass-hover-tint: oklch(
-      from var(--feedback-glass-hover-base-tint) l calc(c * var(--bb-glass-chroma-scale)) h
+      from var(--feedback-glass-hover-base-tint) l
+        calc(c * var(--feedback-glass-chroma-scale, var(--bb-glass-chroma-scale))) h
     );
   }
 }
