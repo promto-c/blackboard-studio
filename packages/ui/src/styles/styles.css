@@ -1,0 +1,18 @@
+@import './theme.css';
+@import './tokens.css';
+@import './control-cursors.css';
+@import './components.css';
+@import './feedback.css';
+@import './glass-controls.css';
+@import './text-input.css';
+@import './recessed-input.css';
+@import './surface-depth.css';
+@import './floating-panel.css';
+@import './collapsing-header.css';
+@import './action-surfaces.css';
+@import './inline-property.css';
+@import './inspector-controls.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

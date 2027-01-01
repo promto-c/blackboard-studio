@@ -1,0 +1,137 @@
+@property --bb-header-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.bb-collapsing-header {
+  --bb-header-progress: 0;
+  --bb-floating-panel-offset: env(safe-area-inset-top, 0px);
+  --bb-fp-intensity: var(--bb-header-progress);
+  position: sticky;
+  top: var(--bb-floating-panel-offset);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.bb-collapsing-header__identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  transform-origin: left center;
+  transform: scale(calc(1 - (1 - var(--bb-header-scale)) * var(--bb-header-progress)));
+}
+.bb-collapsing-header__actions {
+  position: relative;
+  flex: none;
+  margin-inline-start: auto;
+}
+@keyframes bb-header-collapse {
+  from {
+    --bb-header-progress: 0;
+  }
+  to {
+    --bb-header-progress: 1;
+  }
+}
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 64px) {
+  .bb-collapsing-header {
+    animation: bb-header-collapse linear both;
+    animation-duration: auto;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--bb-header-distance);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-collapsing-header__identity {
+    transform: none;
+  }
+}
+
+/* One navigation instance. Its desktop row is absolutely positioned so width
+   and vertical interpolation never reflow the scroll range. The margin reserves
+   exactly the initial two-row layout; it scrolls out naturally with the page. */
+.bb-collapsing-header__navigation {
+  display: contents;
+}
+@media (min-width: 768px) {
+  .bb-collapsing-header[data-has-navigation]:not([data-navigation-layout='compact']) {
+    container-type: inline-size;
+    --bb-header-nav-gap: 0.8rem;
+    --bb-header-row-height: 34px;
+    --bb-header-nav-compact-width: min(10.5rem, 40cqi);
+    --bb-nav-width-progress: clamp(0, calc(var(--bb-header-progress) / 0.6), 1);
+    --bb-nav-y-progress: clamp(0, calc((var(--bb-header-progress) - 0.35) / 0.65), 1);
+    margin-block-end: calc(var(--bb-header-nav-gap) + 3.75rem + 2px);
+  }
+  .bb-collapsing-header[data-has-navigation]:not([data-navigation-layout='compact'])
+    .bb-collapsing-header__navigation {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    width: calc(
+      100cqi * (1 - var(--bb-nav-width-progress)) + var(--bb-header-nav-compact-width) *
+        var(--bb-nav-width-progress)
+    );
+    right: calc((100% + 0.5rem) * var(--bb-nav-width-progress));
+    top: calc(
+      50% + (var(--bb-header-row-height) / 2 + var(--bb-header-nav-gap)) *
+        (1 - var(--bb-nav-y-progress))
+    );
+    transform: translateY(calc(-50% * var(--bb-nav-y-progress)));
+  }
+  .bb-collapsing-header:not([data-navigation-layout='compact'])
+    .bb-collapsing-header__navigation
+    .bb-floating-navigation {
+    margin-bottom: 0;
+  }
+  .bb-collapsing-header:not([data-navigation-layout='compact'])
+    .bb-collapsing-header__navigation
+    .bb-floating-navigation__surface {
+    padding: calc(0.25rem - 0.1rem * var(--bb-nav-width-progress));
+  }
+  .bb-collapsing-header:not([data-navigation-layout='compact'])
+    .bb-collapsing-header__navigation
+    .bb-floating-navigation__item {
+    transition-property: background-color, color, box-shadow, transform;
+    min-height: calc(2.25rem - 0.75rem * var(--bb-nav-width-progress));
+    font-size: calc(0.75rem - 0.05rem * var(--bb-nav-width-progress));
+    gap: calc(0.5rem - 0.25rem * var(--bb-nav-width-progress));
+  }
+  .bb-collapsing-header:not([data-navigation-layout='compact'])
+    .bb-collapsing-header__navigation
+    .bb-floating-navigation__icon {
+    width: calc(18px - 4px * var(--bb-nav-width-progress));
+    height: calc(18px - 4px * var(--bb-nav-width-progress));
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .bb-collapsing-header[data-has-navigation]:not([data-navigation-layout='compact']) {
+    --bb-nav-width-progress: 1;
+    --bb-nav-y-progress: 1;
+    margin-block-end: var(--bb-header-nav-gap);
+  }
+}
+
+/* A compact header uses one permanent inline navigation row, preserving
+   vertical room in short or wide workspaces. */
+.bb-collapsing-header[data-navigation-layout='compact'] .bb-collapsing-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bb-collapsing-header[data-navigation-layout='compact'] .bb-collapsing-header__navigation {
+  display: block;
+  width: 10.5rem;
+}
+.bb-collapsing-header[data-navigation-layout='compact'] .bb-floating-navigation__item {
+  min-height: 1.75rem;
+  gap: 0.35rem;
+}
+.bb-collapsing-header[data-navigation-layout='compact'] .bb-floating-navigation__icon {
+  width: 15px;
+  height: 15px;
+}

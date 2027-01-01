@@ -1,0 +1,448 @@
+/* Semantic colors: the React components select a tone; CSS owns presentation. */
+.bb-feedback,
+.bb-feedback-neutral-chip {
+  --feedback-bg: var(--bb-neutral-bg);
+  --feedback-fg: var(--bb-neutral-fg);
+  --feedback-bg-hover: color-mix(in srgb, var(--feedback-bg) 90%, white);
+  background-color: var(--feedback-bg);
+  color: var(--feedback-fg);
+}
+
+/* Shared darker neutral treatment for recovery and diagnostic groups. */
+.bb-feedback[data-tone='neutral'].bb-feedback-subdued {
+  --feedback-bg: var(--bb-neutral-subdued-bg);
+  --feedback-fg: var(--bb-neutral-subdued-fg);
+}
+
+.bb-feedback[data-tone='success'] {
+  --feedback-bg: var(--bb-success-bg);
+  --feedback-fg: var(--bb-success-fg);
+}
+
+.bb-feedback[data-tone='warning'] {
+  --feedback-bg: var(--bb-warning-bg);
+  --feedback-bg-hover: var(--bb-warning-bg-hover);
+  --feedback-fg: var(--bb-warning-fg);
+  --feedback-fg-hover: var(--bb-warning-fg-hover);
+}
+
+/* Warning emphasis is explicitly distinct from body text and the material.
+ * These helpers also support unfilled diagnostic text and composed progress surfaces. */
+.bb-warning-text {
+  color: var(--bb-warning-fg);
+}
+.bb-warning-copy {
+  color: var(--bb-warning-fg);
+  opacity: 0.9;
+}
+.bb-warning-emphasis {
+  color: var(--bb-warning-emphasis-fg);
+}
+.bb-warning-fill {
+  background-color: var(--bb-warning-emphasis-fill);
+}
+.bb-warning-outline {
+  border-color: var(--bb-warning-outline);
+}
+
+.bb-feedback[data-tone='error'] {
+  --feedback-bg: var(--bb-error-bg);
+  --feedback-fg: var(--bb-error-fg);
+}
+
+.bb-feedback[data-tone='info'] {
+  --feedback-bg: var(--bb-info-bg);
+  --feedback-fg: var(--bb-info-fg);
+}
+
+.bb-feedback[data-tone='accent'] {
+  --feedback-bg: var(--bb-accent-bg);
+  --feedback-fg: var(--bb-accent-fg);
+}
+
+/* Shared surface depth belongs to CSS, independent of React and Tailwind. */
+.bb-soft-surface-elevation,
+.bb-feedback,
+.bb-feedback-neutral-chip {
+  box-shadow: var(--bb-surface-elevation-soft);
+}
+
+.bb-badge-button {
+  appearance: none;
+  transition-property: background-color, box-shadow, filter;
+}
+
+.bb-badge-button:hover:not(:disabled) {
+  background-color: var(--feedback-bg-hover);
+}
+
+.bb-badge-button:active:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+/* The whole surface highlights only while its own disclosure header is hovered.
+ * Hovering nested model actions must not activate the outer warning panel. */
+.bb-collapsible-notice {
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .bb-collapsible-notice:has(
+    > .bb-collapsible-notice__root > .bb-collapsible-notice__trigger:hover
+  ) {
+    background-color: var(--feedback-surface-hover-bg, var(--feedback-bg-hover));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-collapsible-notice,
+  .bb-collapsible-notice__trigger > svg {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bb-collapsible-notice__trigger:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Filled variants select elevation independently of the auto/solid/glass material. */
+.bb-badge-button[data-variant='flat'],
+.bb-action-group[data-variant='flat'] {
+  box-shadow: none;
+}
+
+.bb-badge-button[data-variant='raised'],
+.bb-action-group[data-variant='raised'] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.13);
+}
+
+.bb-badge-button[data-variant='recessed'],
+.bb-action-group[data-variant='recessed'] {
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 rgb(255 255 255 / 0.035);
+}
+
+.bb-badge-button[data-variant='raised'][data-tone='neutral'],
+.bb-action-group[data-variant='raised'][data-tone='neutral'] {
+  --feedback-bg: var(--bb-neutral-action-raised-bg);
+  --feedback-bg-hover: var(--bb-neutral-action-raised-bg-hover);
+  --feedback-fg: var(--bb-neutral-action-raised-fg);
+}
+
+.bb-badge-button[data-variant='raised'][data-tone='neutral'] > svg {
+  color: var(--bb-neutral-action-raised-icon);
+}
+
+/* Joined native actions share exactly one feedback surface/elevation.
+ * The group owns shape, sizing and separators; BadgeButton owns interactions.
+ * No client-side child cloning, extra separators, or selection state. */
+/* Item width follows the same 20 / 24 / 28px size scale as BadgeButton.
+ * The group's Tailwind geometry is supplied by the shared size contract. */
+.bb-action-group {
+  --bb-action-group-item-size: 20px;
+  --bb-action-group-item-padding: 4px;
+}
+
+.bb-action-group[data-size='md'] {
+  --bb-action-group-item-size: 24px;
+  --bb-action-group-item-padding: 6px;
+}
+
+.bb-action-group[data-size='lg'] {
+  --bb-action-group-item-size: 28px;
+  --bb-action-group-item-padding: 8px;
+}
+
+/* A Popover's anchor wraps its trigger button, so it must occupy one joined
+ * slot just like a direct button. Avoid assigning middle-child rounded corners. */
+.bb-action-group > :is(.bb-badge-button, .bb-popover-trigger) {
+  position: relative;
+  min-width: var(--bb-action-group-item-size);
+  flex-shrink: 0;
+}
+
+.bb-action-group > .bb-popover-trigger {
+  height: 100%;
+}
+
+.bb-action-group > .bb-badge-button,
+.bb-action-group > .bb-popover-trigger > .bb-badge-button {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  font-size: inherit;
+  padding-inline: var(--bb-action-group-item-padding);
+}
+
+/* A split action is a text-bearing primary slot followed by compact controls.
+ * Keep arrow/icon geometry unchanged; md primary uses 12px of inset per side. */
+.bb-action-group[data-layout='split'] > .bb-badge-button:first-child:not(:only-child),
+.bb-action-group[data-layout='split']
+  > .bb-popover-trigger:first-child:not(:only-child)
+  > .bb-badge-button {
+  padding-inline: calc(var(--bb-action-group-item-padding) + 6px);
+}
+
+.bb-action-group
+  > :is(.bb-badge-button, .bb-popover-trigger)
+  + :is(.bb-badge-button, .bb-popover-trigger)::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+/* Keep the keyboard focus visible inside the clipped shared surface. */
+.bb-action-group > .bb-badge-button:focus-visible,
+.bb-action-group > .bb-popover-trigger > .bb-badge-button:focus-visible {
+  outline: 2px solid var(--bb-badge-dashed-outline-focus);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .bb-action-group {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .bb-action-group
+    > :is(.bb-badge-button, .bb-popover-trigger)
+    + :is(.bb-badge-button, .bb-popover-trigger)::before {
+    background-color: ButtonText;
+  }
+
+  .bb-action-group > .bb-badge-button:focus-visible,
+  .bb-action-group > .bb-popover-trigger > .bb-badge-button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Solid surfaces use the canonical semantic color unchanged. Glass surfaces
+ * compensate its low lightness in OKLab before applying alpha, so the same
+ * warning/success/error/info color works against dark or blurred parents.
+ * Only the background is translucent: labels and actions retain full opacity. */
+:is(
+  .bb-feedback[data-surface='glass'],
+  body.ui-glass .bb-feedback[data-surface='auto'],
+  .bb-toast-surface
+) {
+  --feedback-glass-base-tint: color-mix(
+    in oklab,
+    var(--feedback-bg),
+    var(--feedback-fg) var(--bb-glass-tone-lift)
+  );
+  --feedback-glass-hover-base-tint: color-mix(
+    in oklab,
+    var(--feedback-bg-hover),
+    var(--feedback-fg-hover, var(--feedback-fg)) var(--bb-glass-tone-lift)
+  );
+  /* Compatible default if relative OKLCH colors are not supported. */
+  --feedback-glass-tint: var(--feedback-glass-base-tint);
+  --feedback-glass-hover-tint: var(--feedback-glass-hover-base-tint);
+  --feedback-surface-hover-bg: color-mix(
+    in srgb,
+    var(--feedback-glass-hover-tint) var(--bb-glass-hover-alpha),
+    transparent
+  );
+  --bb-recessed-panel-warm-bg: color-mix(
+    in srgb,
+    var(--bb-recessed-warm-bg) var(--bb-glass-recessed-alpha),
+    transparent
+  );
+}
+
+/* Glass/auto notices use the common tint; floating toast opacity is independent. */
+:is(.bb-feedback[data-surface='glass'], body.ui-glass .bb-feedback[data-surface='auto']) {
+  background-color: color-mix(
+    in srgb,
+    var(--feedback-glass-tint) var(--bb-glass-surface-alpha),
+    transparent
+  );
+}
+
+/* Boost chroma rather than lightness or opacity; all semantic tones retain
+ * their original hue, and Solid surfaces are unaffected. */
+@supports (color: oklch(from red l calc(c * 1.18) h)) {
+  :is(
+    .bb-feedback[data-surface='glass'],
+    body.ui-glass .bb-feedback[data-surface='auto'],
+    .bb-toast-surface
+  ) {
+    --feedback-glass-tint: oklch(
+      from var(--feedback-glass-base-tint) l calc(c * var(--bb-glass-chroma-scale)) h
+    );
+    --feedback-glass-hover-tint: oklch(
+      from var(--feedback-glass-hover-base-tint) l calc(c * var(--bb-glass-chroma-scale)) h
+    );
+  }
+}
+
+:is(
+    .bb-badge-button[data-surface='glass'],
+    body.ui-glass .bb-badge-button[data-surface='auto']
+  ):hover:not(:disabled) {
+  background-color: var(--feedback-surface-hover-bg);
+}
+
+.bb-badge-button:focus-visible {
+  outline-color: rgb(var(--bb-color-accent-400) / 0.55);
+}
+
+/* Floating feedback reuses the derived semantic tint, but keeps independent
+ * alpha/hover and its own blur. It is not governed by Panel style. */
+.bb-toast-surface {
+  background-color: color-mix(
+    in srgb,
+    var(--feedback-glass-tint) var(--bb-toast-surface-alpha),
+    transparent
+  );
+}
+
+.bb-toast-surface:hover,
+.bb-toast-surface:focus-within {
+  background-color: color-mix(
+    in srgb,
+    var(--feedback-glass-hover-tint) var(--bb-toast-surface-hover-alpha),
+    transparent
+  );
+}
+
+.bb-overlay-feedback {
+  background-color: color-mix(in srgb, var(--feedback-bg) 94%, transparent);
+}
+
+/* Feature-owned clickable badges opt into hover without duplicating the tone. */
+.group:hover .bb-feedback-on-parent-hover {
+  background-color: var(--feedback-bg-hover);
+  color: var(--feedback-fg-hover, var(--feedback-fg));
+}
+
+/* Preserve readable surfaces in reduced-transparency environments. */
+@media (prefers-reduced-transparency: reduce) {
+  :is(.bb-feedback[data-surface='glass'], body.ui-glass .bb-feedback[data-surface='auto']) {
+    background-color: var(--feedback-bg);
+    --feedback-surface-hover-bg: var(--feedback-bg-hover);
+    --bb-recessed-panel-warm-bg: var(--bb-recessed-warm-bg);
+  }
+
+  /* Floating feedback retains blur normally but becomes opaque for users who
+   * explicitly request less transparency, regardless of global Panel style. */
+  .bb-toast-surface,
+  .bb-toast-surface:hover,
+  .bb-toast-surface:focus-within {
+    background-color: var(--feedback-bg);
+    backdrop-filter: none;
+  }
+
+  .bb-badge-button[data-surface='glass'],
+  body.ui-glass .bb-badge-button[data-surface='auto'],
+  .bb-badge-button[data-surface='glass']:hover:not(:disabled),
+  body.ui-glass .bb-badge-button[data-surface='auto']:hover:not(:disabled) {
+    background-color: rgb(var(--bb-color-surface-3));
+  }
+}
+
+/* Ghost/dashed appearances are independent from both material and filled depth.
+ * Include the data-surface attribute in the selector to override even the
+ * body.ui-glass auto-material tint without !important or consumer utilities. */
+.bb-feedback.bb-badge-button[data-variant='ghost'][data-surface],
+.bb-feedback.bb-badge-button[data-variant='dashed'][data-surface] {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.bb-feedback.bb-badge-button[data-variant='ghost'][data-surface]:hover:not(:disabled),
+.bb-feedback.bb-badge-button[data-variant='ghost'][data-surface]:focus-visible {
+  background-color: var(--bb-badge-ghost-hover-bg);
+}
+
+.bb-feedback.bb-badge-button[data-variant='ghost'][data-surface]:focus-visible {
+  outline: 2px solid var(--bb-badge-dashed-outline-focus);
+  outline-offset: -2px;
+}
+
+.bb-feedback.bb-badge-button[data-variant='dashed'][data-surface] {
+  background-color: var(--bb-badge-dashed-bg);
+  color: color-mix(in srgb, var(--feedback-fg) 75%, transparent);
+  outline: 1px dashed var(--bb-badge-dashed-outline);
+  outline-offset: -1px;
+}
+
+.bb-feedback.bb-badge-button[data-variant='dashed'][data-surface]:hover:not(:disabled) {
+  background-color: var(--bb-badge-dashed-hover-bg);
+  outline-color: var(--bb-badge-dashed-outline-hover);
+}
+
+.bb-feedback.bb-badge-button[data-variant='dashed'][data-surface]:focus-visible {
+  outline: 2px dashed var(--bb-badge-dashed-outline-focus);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  /* A disclosure's :has(header:hover) is more specific than the plain
+   * feedback rule; resolve the hover token to Canvas as well. */
+  :is(.bb-feedback[data-surface='glass'], body.ui-glass .bb-feedback[data-surface='auto']) {
+    --feedback-surface-hover-bg: Canvas;
+  }
+
+  .bb-feedback,
+  .bb-feedback[data-surface],
+  body.ui-glass .bb-feedback[data-surface='auto'],
+  .bb-badge-button:hover:not(:disabled),
+  body.ui-glass .bb-badge-button[data-surface='auto']:hover:not(:disabled),
+  .bb-badge-button[data-surface='glass']:hover:not(:disabled),
+  .bb-badge-button[data-variant],
+  .bb-toast-surface,
+  .bb-toast-surface:hover,
+  .bb-toast-surface:focus-within,
+  .bb-overlay-feedback,
+  .group:hover .bb-feedback-on-parent-hover,
+  .bb-feedback-neutral-chip {
+    background-color: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .bb-feedback.bb-badge-button[data-variant='ghost'][data-surface],
+  .bb-feedback.bb-badge-button[data-variant='dashed'][data-surface] {
+    background-color: Canvas;
+    color: ButtonText;
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .bb-feedback.bb-badge-button[data-variant='dashed'][data-surface] {
+    outline-style: dashed;
+  }
+
+  /* Hover must not reintroduce the translucent palette in forced-colors mode. */
+  .bb-feedback.bb-badge-button[data-variant='ghost'][data-surface]:hover:not(:disabled),
+  .bb-feedback.bb-badge-button[data-variant='dashed'][data-surface]:hover:not(:disabled) {
+    background-color: Canvas;
+    color: ButtonText;
+    outline-color: ButtonText;
+  }
+
+  .bb-feedback.bb-badge-button:is(
+      [data-variant='ghost'],
+      [data-variant='dashed']
+    )[data-surface]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

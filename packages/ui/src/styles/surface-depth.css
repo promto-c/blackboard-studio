@@ -1,0 +1,93 @@
+/* A reusable raised fill. Depth and transparency are separate CSS concerns.
+ * The parent opts into a blurred context; children never infer it from UI mode. */
+.bb-elevated-surface {
+  --bb-elevated-surface-base-opacity: var(--bb-elevated-surface-default-opacity);
+  border: 0;
+  background-color: rgb(
+    255 255 255 / var(--bb-elevated-surface-opacity, var(--bb-elevated-surface-base-opacity))
+  );
+  box-shadow: var(--bb-surface-elevation-soft);
+}
+
+/* Keep an editor surface's exact opaque color while retaining the shared
+ * borderless micro-elevation, instead of washing the fill with white. */
+.bb-elevated-surface--opaque {
+  background-color: rgb(var(--bb-elevated-surface-opaque-color, var(--bb-color-surface-2)));
+}
+
+/* Less conspicuous bento cards / explanations on regular solid parents. */
+.bb-elevated-surface--subtle {
+  --bb-elevated-surface-base-opacity: var(--bb-elevated-surface-subtle-opacity);
+}
+
+.bb-elevated-surface--quiet {
+  --bb-elevated-surface-base-opacity: var(--bb-elevated-surface-quiet-opacity);
+}
+
+/* Only a real blurred parent opts in. Keep solid fallbacks intact when
+ * backdrop-filter is unavailable instead of blindly following Glass mode. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .bb-surface-context--blurred {
+    --bb-elevated-surface-opacity: var(--bb-elevated-surface-blurred-opacity);
+    --bb-recessed-panel-opacity: var(--bb-recessed-panel-blurred-opacity);
+    --bb-elevated-surface-hover-opacity: var(--bb-elevated-surface-blurred-hover-opacity);
+  }
+
+  /* Preferences are a fully opaque sheet below the desktop breakpoint. */
+  @media (min-width: 640px) {
+    .bb-surface-context--desktop-blurred {
+      --bb-elevated-surface-opacity: var(--bb-elevated-surface-blurred-opacity);
+      --bb-recessed-panel-opacity: var(--bb-recessed-panel-blurred-opacity);
+      --bb-elevated-surface-hover-opacity: var(--bb-elevated-surface-blurred-hover-opacity);
+    }
+  }
+}
+
+/* Only unselected interactive tiles opt in; selected surfaces own their tone. */
+.bb-elevated-surface--interactive:hover {
+  background-color: rgb(255 255 255 / var(--bb-elevated-surface-hover-opacity, 0.055));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bb-elevated-surface,
+  .bb-elevated-surface--interactive:hover,
+  .bb-recessed-panel-surface:not(.bb-recessed-panel-surface--warm) {
+    background-color: rgb(var(--bb-color-surface-3));
+  }
+
+  .bb-elevated-surface--opaque {
+    background-color: rgb(var(--bb-elevated-surface-opaque-color, var(--bb-color-surface-2)));
+  }
+}
+
+@media (forced-colors: active) {
+  .bb-elevated-surface {
+    color: CanvasText;
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* Default dialogs use a dark, translucent modal surface without an extra border.
+ * The bare Dialog surface opts out of this material. */
+.bb-dialog-popup--default {
+  border: 0;
+  background-color: rgb(var(--bb-color-surface-raised) / var(--bb-dialog-surface-opacity));
+  box-shadow: var(--bb-dialog-elevation);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bb-dialog-popup--default {
+    background-color: rgb(var(--bb-color-surface-raised));
+  }
+}
+
+@media (forced-colors: active) {
+  .bb-dialog-popup--default {
+    color: CanvasText;
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

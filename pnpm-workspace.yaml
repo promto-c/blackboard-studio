@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+
+engineStrict: true
+
+allowBuilds:
+  esbuild: true
+  '@swc/core': true
+  msw: false

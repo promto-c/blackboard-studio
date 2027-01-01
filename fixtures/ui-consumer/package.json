@@ -1,0 +1,24 @@
+{
+  "name": "@bb-studio-fixtures/ui-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "ssr:smoke": "node scripts/ssr-smoke.mjs",
+    "tree-shake:smoke": "node scripts/tree-shake-smoke.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bb-studio/icons": "file:./artifacts/bb-studio-icons-0.1.0.tgz",
+    "@bb-studio/ui": "file:./artifacts/bb-studio-ui-0.1.0.tgz",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.8.3",
+    "vite": "6.4.1"
+  }
+}

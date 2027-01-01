@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-workbench/
+.turbo/
+*.tgz
+.env
+.env.*
+coverage/

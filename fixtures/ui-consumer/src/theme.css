@@ -1,0 +1,26 @@
+:root {
+  --bb-color-accent-500: 168 85 247;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bb-color-surface-1));
+  color: rgb(var(--bb-color-text-1));
+  font-family: var(--bb-font-ui);
+}
+
+.consumer-shell {
+  display: grid;
+  max-width: 32rem;
+  gap: 1rem;
+  margin: 4rem auto;
+}
+
+.consumer-popover {
+  width: 16rem;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}

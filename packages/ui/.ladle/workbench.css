@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bb-color-surface-1));
+  color: rgb(var(--bb-color-text-1));
+  font-family: var(--bb-font-ui);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.bb-workbench-canvas {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.bb-workbench-stack {
+  display: grid;
+  width: min(100%, 36rem);
+  gap: 1rem;
+}
+
+.bb-workbench-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bb-workbench-field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.bb-workbench-field > label {
+  color: rgb(var(--bb-color-text-2));
+  font-size: 0.75rem;
+}
+
+.bb-workbench-note {
+  color: rgb(var(--bb-color-text-muted));
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.bb-workbench-icon {
+  width: 1rem;
+  height: 1rem;
+}

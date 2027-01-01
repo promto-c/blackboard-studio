@@ -1,0 +1,54 @@
+:root {
+  --bb-font-ui:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --bb-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --bb-color-accent-50: 240 253 250;
+  --bb-color-accent-100: 204 251 241;
+  --bb-color-accent-200: 167 243 235;
+  --bb-color-accent-300: 107 231 214;
+  --bb-color-accent-400: 45 212 191;
+  --bb-color-accent-500: 20 184 166;
+  --bb-color-accent-600: 13 148 136;
+  --bb-color-accent-700: 15 118 110;
+  --bb-color-accent-800: 17 94 89;
+  --bb-color-accent-900: 19 78 74;
+  --bb-color-accent-950: 4 47 46;
+
+  --bb-color-neutral-50: 250 250 250;
+  --bb-color-neutral-100: 245 245 245;
+  --bb-color-neutral-200: 229 229 229;
+  --bb-color-neutral-300: 212 212 212;
+  --bb-color-neutral-400: 163 163 163;
+  --bb-color-neutral-500: 115 115 115;
+  --bb-color-neutral-600: 82 82 82;
+  --bb-color-neutral-700: 64 64 64;
+  --bb-color-neutral-750: 48 48 48;
+  --bb-color-neutral-800: 38 38 38;
+  --bb-color-neutral-900: 23 23 23;
+  --bb-color-neutral-950: 10 10 10;
+  --bb-color-contrast-high: 255 255 255;
+  --bb-color-contrast-low: 0 0 0;
+
+  --bb-color-surface-1: 10 10 10;
+  --bb-color-surface-2: 23 23 23;
+  --bb-color-surface-3: 38 38 38;
+  --bb-color-surface-raised: 23 23 23;
+  --bb-color-text-1: 245 245 245;
+  --bb-color-text-2: 212 212 212;
+  --bb-color-text-muted: 115 115 115;
+  --bb-color-border: 255 255 255;
+  --bb-color-focus-ring: rgb(var(--bb-color-accent-400));
+
+  --bb-radius-sm: 0.25rem;
+  --bb-radius-md: 0.5rem;
+  --bb-radius-lg: 0.75rem;
+  --bb-control-height-sm: 1.75rem;
+  --bb-control-height-md: 2.25rem;
+  --bb-shadow-popover: 0 24px 64px rgb(0 0 0 / 0.45);
+  --bb-z-index-popup: 1000;
+  --bb-z-index-tooltip: 1100;
+  --bb-z-index-app-dialog: 1200;
+}

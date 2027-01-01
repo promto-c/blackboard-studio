@@ -1,0 +1,188 @@
+/* Default native menu triggers must also work without consumer CSS/reset.
+ * Zero specificity keeps explicit trigger variants and custom classes authoritative. */
+:where(button.bb-native-button-reset) {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+/*
+ * Shared action finish: color communicates purpose/state, depth communicates
+ * interactivity. All filled actions use BadgeButton's borderless micro-elevation.
+ * Ghost actions stay transparent until selected; keyboard focus is independent.
+ */
+.bb-action-surface {
+  --bb-action-tone-fill: rgb(var(--bb-color-contrast-high) / 0.055);
+  --bb-action-tone-hover-fill: rgb(var(--bb-color-contrast-high) / 0.085);
+  --bb-action-tone-raised-fill: rgb(var(--bb-color-contrast-high) / 0.075);
+  --bb-action-tone-raised-hover-fill: rgb(var(--bb-color-contrast-high) / 0.105);
+  --bb-action-tone-fg: rgb(var(--bb-color-text-2));
+  --bb-action-tone-hover-fg: rgb(var(--bb-color-text-1));
+  --bb-action-tone-solid: rgb(var(--bb-color-contrast-high));
+  --bb-action-solid-fg: rgb(var(--bb-color-surface-1));
+  --bb-action-fill: var(--bb-action-tone-fill);
+  --bb-action-hover-fill: var(--bb-action-tone-hover-fill);
+  --bb-action-fg: var(--bb-action-tone-fg);
+  --bb-action-hover-fg: var(--bb-action-tone-hover-fg);
+  --bb-action-elevation: var(--bb-surface-elevation-soft);
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 0;
+  background-color: var(--bb-action-fill);
+  color: var(--bb-action-fg);
+  box-shadow: var(--bb-action-elevation);
+}
+
+/* Tone changes the palette; variant independently chooses how to expose it. */
+.bb-action-surface:is(.bb-action-tone-accent, .bb-button-selected):where(
+    :not(
+      .bb-action-tone-error,
+      .bb-action-tone-warning,
+      .bb-action-tone-info,
+      .bb-action-tone-success
+    )
+  ) {
+  --bb-action-tone-fill: rgb(var(--bb-color-accent-500) / 0.15);
+  --bb-action-tone-hover-fill: rgb(var(--bb-color-accent-500) / 0.2);
+  --bb-action-tone-raised-fill: rgb(var(--bb-color-accent-500) / 0.22);
+  --bb-action-tone-raised-hover-fill: rgb(var(--bb-color-accent-500) / 0.27);
+  --bb-action-tone-fg: rgb(var(--bb-color-accent-100));
+  --bb-action-tone-hover-fg: rgb(var(--bb-color-accent-50));
+  --bb-action-tone-solid: rgb(var(--bb-color-accent-500));
+}
+
+.bb-action-surface.bb-action-tone-error {
+  --bb-action-tone-fill: rgb(244 63 94 / 0.12);
+  --bb-action-tone-hover-fill: rgb(244 63 94 / 0.17);
+  --bb-action-tone-raised-fill: rgb(244 63 94 / 0.2);
+  --bb-action-tone-raised-hover-fill: rgb(244 63 94 / 0.25);
+  --bb-action-tone-fg: rgb(255 228 230);
+  --bb-action-tone-hover-fg: rgb(255 241 242);
+  --bb-action-tone-solid: rgb(244 63 94);
+}
+
+.bb-action-surface.bb-action-tone-warning {
+  --bb-action-tone-fill: var(--bb-warning-emphasis-fill);
+  --bb-action-tone-hover-fill: color-mix(in srgb, var(--bb-warning-emphasis-fg) 20%, transparent);
+  --bb-action-tone-fg: var(--bb-warning-emphasis-fg);
+  --bb-action-tone-hover-fg: var(--bb-warning-fg-hover);
+  --bb-action-tone-solid: var(--bb-warning-emphasis-fg);
+}
+.bb-action-surface.bb-action-tone-info {
+  --bb-action-tone-fill: color-mix(in srgb, var(--bb-info-fg) 12%, transparent);
+  --bb-action-tone-hover-fill: color-mix(in srgb, var(--bb-info-fg) 17%, transparent);
+  --bb-action-tone-fg: var(--bb-info-fg);
+  --bb-action-tone-hover-fg: var(--bb-info-fg);
+  --bb-action-tone-solid: var(--bb-info-fg);
+}
+.bb-action-surface.bb-action-tone-success {
+  --bb-action-tone-fill: color-mix(in srgb, var(--bb-success-fg) 12%, transparent);
+  --bb-action-tone-hover-fill: color-mix(in srgb, var(--bb-success-fg) 17%, transparent);
+  --bb-action-tone-fg: var(--bb-success-fg);
+  --bb-action-tone-hover-fg: var(--bb-success-fg);
+  --bb-action-tone-solid: var(--bb-success-fg);
+}
+.bb-action-surface:is(.bb-action-tone-warning, .bb-action-tone-info, .bb-action-tone-success) {
+  --bb-action-tone-raised-fill: color-mix(in srgb, var(--bb-action-tone-solid) 20%, transparent);
+  --bb-action-tone-raised-hover-fill: color-mix(
+    in srgb,
+    var(--bb-action-tone-solid) 25%,
+    transparent
+  );
+}
+
+.bb-action-surface:hover:not(:disabled, [data-disabled]) {
+  background-color: var(--bb-action-hover-fill);
+  color: var(--bb-action-hover-fg);
+}
+
+.bb-action-surface:active:not(:disabled, [data-disabled]) {
+  filter: brightness(0.95);
+}
+
+/* Raised retains the existing stronger resting fill and restrained micro-elevation. */
+.bb-action-surface.bb-button-raised:not(.bb-button-selected) {
+  --bb-action-fill: var(--bb-action-tone-raised-fill);
+  --bb-action-hover-fill: var(--bb-action-tone-raised-hover-fill);
+}
+
+.bb-action-surface.bb-button-ghost:not(.bb-button-selected) {
+  --bb-action-fill: transparent;
+  --bb-action-hover-fill: var(--bb-action-tone-fill);
+  --bb-action-elevation: none;
+}
+.bb-action-surface.bb-button-ghost:not(
+    .bb-button-selected,
+    .bb-action-tone-accent,
+    .bb-action-tone-error,
+    .bb-action-tone-warning,
+    .bb-action-tone-info,
+    .bb-action-tone-success
+  ) {
+  --bb-action-fg: rgb(var(--bb-color-neutral-400));
+}
+.bb-action-surface.bb-button-ghost.bb-button-plain:not(.bb-button-selected) {
+  --bb-action-hover-fill: transparent;
+}
+
+.bb-action-surface.bb-button-solid {
+  --bb-action-fill: var(--bb-action-tone-solid);
+  --bb-action-hover-fill: color-mix(
+    in srgb,
+    var(--bb-action-tone-solid) 90%,
+    rgb(var(--bb-color-contrast-low))
+  );
+  --bb-action-fg: var(--bb-action-solid-fg);
+  --bb-action-hover-fg: var(--bb-action-solid-fg);
+}
+.bb-action-surface.bb-button-outline:not(.bb-button-selected) {
+  --bb-action-fill: transparent;
+  --bb-action-hover-fill: var(--bb-action-tone-fill);
+  --bb-action-elevation: inset 0 0 0 1px
+    color-mix(in srgb, var(--bb-action-tone-solid) 40%, transparent);
+}
+
+/* Material is opt-in and never reintroduces an accent perimeter or heavy rim. */
+[data-component-style='glass'] .bb-action-surface:not(.bb-button-ghost),
+[data-component-style='glass'] .bb-action-surface.bb-button-selected {
+  backdrop-filter: blur(10px) saturate(115%);
+}
+
+/* Joined controls own one raised plane, not a shadow on each child action. */
+.bb-split-control.bb-action-surface .bb-action-surface {
+  --bb-action-fill: transparent;
+  --bb-action-elevation: none;
+  backdrop-filter: none;
+}
+
+.bb-split-control.bb-action-surface:has(.bb-button-selected) {
+  --bb-action-fill: rgb(var(--bb-color-accent-500) / 0.15);
+}
+
+/* Explicit Flat finish is still available; the absent/Soft finish is elevated. */
+[data-component-style='flat'] .bb-action-surface {
+  --bb-action-elevation: none;
+}
+
+@media (forced-colors: active) {
+  .bb-action-surface {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+    box-shadow: none;
+  }
+
+  .bb-action-surface.bb-button-selected {
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .bb-action-surface:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

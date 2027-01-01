@@ -1,0 +1,207 @@
+/*
+ * Cursor and text-selection contract for semantic controls.
+ * Keep the defaults weak enough for component/caller-specific resize, drag,
+ * scrub, menu and viewport cursors to win; never freeze descendant cursors
+ * to pointer. Native and ARIA controls both work outside the Studio host.
+ */
+:where(
+    button,
+    a[href],
+    select,
+    summary,
+    [role='button'],
+    [role='radio'],
+    [role='checkbox'],
+    [role='switch'],
+    [role='combobox']:not(input),
+    input:is(
+      [type='button'],
+      [type='submit'],
+      [type='reset'],
+      [type='checkbox'],
+      [type='radio'],
+      [type='range'],
+      [type='color'],
+      [type='file']
+    )
+  ):not(:disabled):not(
+    :where([aria-disabled='true'], [data-disabled], [data-readonly], [aria-readonly='true'])
+  ) {
+  cursor: pointer;
+}
+
+:where(
+  input:not(
+    [type='button'],
+    [type='submit'],
+    [type='reset'],
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='color'],
+    [type='file'],
+    [type='hidden']
+  ),
+  textarea,
+  [contenteditable='true']
+):not(:disabled) {
+  user-select: text;
+  cursor: text;
+}
+
+/* Read-only text can still be selected; read-only choices cannot be changed. */
+:where(
+    button,
+    [role='button'],
+    [role='radio'],
+    [role='checkbox'],
+    [role='switch'],
+    [role='combobox']:not(input),
+    select,
+    input[type='color']
+  ):is([data-readonly], [aria-readonly='true']):not(:disabled):not(
+    :where([aria-disabled='true'], [data-disabled])
+  ) {
+  cursor: default;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled,
+:is(
+  button,
+  a[href],
+  input,
+  textarea,
+  select,
+  [role='button'],
+  [role='radio'],
+  [role='checkbox'],
+  [role='switch'],
+  [role='combobox'],
+  [role='option'],
+  [role='menuitem'],
+  [role='menuitemcheckbox']
+):is([aria-disabled='true'], [data-disabled]) {
+  cursor: not-allowed;
+}
+
+/* Native desktop-style popup options deliberately use an arrow, unlike
+ * clickable cards/list rows and the popup's trigger. */
+.bb-selection-popup :where([role='option']) {
+  cursor: default;
+}
+
+.bb-selection-popup :where([role='option']):is([aria-disabled='true'], [data-disabled]) {
+  cursor: not-allowed;
+}
+
+/* Selectable prose is opt-in, including in portalled and reused controls.
+ * Descendants of an interactive control inherit its actual cursor (which
+ * may be a resize or grab cursor), rather than forcing a pointer. */
+:where([data-text-selection-scope])
+  :where(
+    [data-selectable-text],
+    code,
+    kbd,
+    label,
+    output,
+    p,
+    pre,
+    span,
+    time,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+  ) {
+  user-select: text;
+  cursor: text;
+}
+
+:where([data-text-selection-scope])
+  :where(
+    [data-text-selection-exclude],
+    [data-text-selection-exclude] *,
+    button *,
+    a[href] *,
+    [role='button'] *,
+    [role='radio'] *,
+    [role='checkbox'] *,
+    [role='switch'] *,
+    [role='combobox'] *,
+    [role='menuitem'] *,
+    [role='option'] *,
+    select *,
+    summary *,
+    [draggable='true'],
+    [draggable='true'] *,
+    .select-none,
+    .select-none *
+  ) {
+  user-select: none;
+  cursor: inherit;
+}
+
+:where([data-text-selection-scope])
+  :where(
+    button,
+    a[href],
+    [role='button'],
+    [role='radio'],
+    [role='checkbox'],
+    [role='switch'],
+    [role='combobox']:not(input),
+    [role='menuitem'],
+    [role='option'],
+    input:is([type='range'], [type='checkbox'], [type='radio'], [type='color']),
+    select,
+    summary
+  ) {
+  user-select: none;
+}
+
+/* The label is also an activation target for native and Base UI choices. */
+label:where(
+  :has(input:is([type='checkbox'], [type='radio'])),
+  :has([role='checkbox'], [role='radio'], [role='switch'])
+) {
+  cursor: pointer;
+  user-select: none;
+}
+
+label:where(
+  :has(
+    [role='checkbox'][data-readonly],
+    [role='radio'][data-readonly],
+    [role='switch'][data-readonly]
+  ),
+  :has([aria-readonly='true'])
+) {
+  cursor: default;
+}
+
+label:where(
+  :has(input:is([type='checkbox'], [type='radio']):disabled),
+  :has(
+    :is([role='checkbox'], [role='radio'], [role='switch']):is(
+      [data-disabled],
+      [aria-disabled='true']
+    )
+  )
+) {
+  cursor: not-allowed;
+}
+
+:where([data-text-selection-scope])
+  label:where(
+    :has(input:is([type='checkbox'], [type='radio'])),
+    :has([role='checkbox'], [role='radio'], [role='switch'])
+  )
+  :where(span, svg, svg *) {
+  user-select: none;
+  cursor: inherit;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "blackboard-studio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "pnpm --filter @bb-studio/icons build && pnpm --filter @bb-studio/ui build",
+    "typecheck": "pnpm --filter @bb-studio/icons typecheck && pnpm --filter @bb-studio/ui typecheck && pnpm --filter @bb-studio/ui typecheck:workbench",
+    "lint": "eslint packages/icons/src && pnpm --filter @bb-studio/ui lint",
+    "test": "pnpm --filter @bb-studio/ui test",
+    "validate:ui-consumer": "node scripts/validate-ui-consumer.mjs",
+    "validate:ui-release": "node scripts/validate-ui-release.mjs",
+    "workbench": "pnpm --filter @bb-studio/ui workbench",
+    "validate": "pnpm build && pnpm --filter @bb-studio/icons typecheck && eslint packages/icons/src && pnpm --filter @bb-studio/ui validate && pnpm --filter @bb-studio/ui test:layout && pnpm --filter @bb-studio/ui test:elevation && pnpm --filter @bb-studio/ui test:warning-feedback && pnpm --filter @bb-studio/ui test:cursors && pnpm --filter @bb-studio/ui test:button-surfaces && pnpm validate:ui-release"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@eslint/js": "^9.39.3",
+    "eslint": "^9.39.3",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^17.11.0",
+    "prettier": "3.8.1",
+    "publint": "0.3.23",
+    "tsup": "^8.5.1",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "typescript": "~5.8.2",
+    "typescript-eslint": "^8.72.2"
+  }
+}

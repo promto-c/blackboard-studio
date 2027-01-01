@@ -1,0 +1,91 @@
+{
+  "name": "@bb-studio/ui",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": false,
+  "description": "Accessible React controls and styles for Blackboard Studio and creative-tool interfaces.",
+  "keywords": [
+    "blackboard-studio",
+    "react",
+    "ui",
+    "design-system",
+    "creative-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promto-c/blackboard-studio.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./dist/theme.css"
+  },
+  "sideEffects": [
+    "./dist/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build-package.mjs && node scripts/compile-styles.mjs --minify",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --external react --external react-dom --external @base-ui/react --watch src/styles --onSuccess \"node scripts/compile-styles.mjs\"",
+    "dev:css": "node scripts/compile-styles.mjs --watch",
+    "format:check": "prettier --check .ladle scripts src stories tests package.json postcss.config.js tailwind.config.js tsconfig.json tsconfig.test.json tsconfig.workbench.json vitest.config.ts",
+    "lint": "eslint .ladle scripts src stories tests postcss.config.js tailwind.config.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:layout": "node scripts/testFieldHeadingLayout.mjs",
+    "test:elevation": "node scripts/testControlElevation.mjs",
+    "test:warning-feedback": "node scripts/testWarningFeedback.mjs",
+    "test:cursors": "node scripts/testControlCursors.mjs",
+    "test:button-surfaces": "node scripts/testControlButtonSurfaces.mjs",
+    "typecheck": "node ../../scripts/typecheck-native.mjs --noEmit && node ../../scripts/typecheck-native.mjs --noEmit -p tsconfig.test.json",
+    "typecheck:workbench": "node ../../node_modules/typescript/bin/tsc --noEmit -p tsconfig.workbench.json",
+    "workbench": "ladle serve --theme dark",
+    "workbench:build": "ladle build --theme dark",
+    "validate": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:workbench && pnpm test && pnpm build && pnpm workbench:build"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@bb-studio/icons": "workspace:^",
+    "tailwind-merge": "^3.7.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@ladle/react": "5.1.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10",
+    "jsdom": "^27.0.1",
+    "postcss": "^8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,154 @@
+/* Compact, shallow-recessed label/value property surface.
+ * Shared by the Comfy output editors and the inline channel selector; the
+ * controls own their interactions, while this class owns only appearance. */
+.bb-inline-property-surface {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 1.375rem;
+  border: 0;
+  border-radius: 0.375rem;
+  /* Shared 22px well: 16px line height and 3px vertical padding. */
+  padding: 0.1875rem 0.5rem;
+  line-height: 1rem;
+  background: rgb(0 0 0 / 0.25);
+  --bb-inline-property-label-color: #929f9a;
+  --bb-inline-property-value-color: #d9e0dd;
+  color: var(--bb-inline-property-value-color);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.24),
+    inset 0 -1px 0 rgb(255 255 255 / 0.035);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.bb-inline-property-surface:hover:not(:disabled):not(:has(:disabled)) {
+  background: rgb(0 0 0 / 0.18);
+}
+
+/* Match the recessed TextInput focus language: a darkened well and subtle
+ * inner accent, not an outline extending outside the compact chip. */
+.bb-inline-property-surface:focus-within {
+  outline: none;
+  background: rgb(0 0 0 / 0.29);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 rgb(var(--bb-color-accent-300) / 0.12);
+}
+
+/* Keyboard focus is still distinguishable from pointer focus. */
+.bb-inline-property-surface:focus-visible,
+.bb-inline-property-surface:has(:focus-visible) {
+  outline: none;
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 rgb(var(--bb-color-accent-300) / 0.2),
+    inset 0 0 0 1px rgb(var(--bb-color-accent-300) / 0.12);
+}
+
+.bb-inline-property-surface:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bb-inline-property-label {
+  flex-shrink: 0;
+  color: var(--bb-inline-property-label-color);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.bb-inline-property-value {
+  min-width: 0;
+  color: var(--bb-inline-property-value-color);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+/* Match the display width when editing opens, then track typed text in real time.
+ * The invisible span measures live text without DOM APIs; the overlaid input
+ * shares its width, capped for long filenames to avoid disrupting the row. */
+.bb-inline-property-edit-slot {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bb-inline-property-edit-slot > span {
+  display: block;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
+}
+
+.bb-inline-property-edit-slot > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* SettingRow keeps the label static and the right-hand value interactive.
+ * An opt-in compact selector shares the same well as the output chips. */
+.bb-inline-property--setting {
+  display: inline-flex;
+  width: max-content;
+  vertical-align: middle;
+}
+
+.bb-inline-property--setting > .bb-wrapping-setting-row__content {
+  min-height: 0;
+  gap: 0.375rem;
+  padding: 0;
+  font-size: 10px;
+  line-height: 1rem;
+}
+
+.bb-inline-property--setting
+  .bb-wrapping-setting-row__content
+  > div:first-child
+  > span:first-child {
+  color: var(--bb-inline-property-label-color);
+  font-size: 10px;
+}
+
+.bb-inline-property--setting .bb-inline-option-select__value {
+  gap: 0.375rem;
+  border: 0;
+  /* The shared outer well supplies the vertical padding; do not stack it. */
+  padding: 0 0.25rem;
+  font-size: 11px;
+  line-height: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-inline-property-surface {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bb-inline-property-surface {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .bb-inline-property-label,
+  .bb-inline-property-value {
+    color: CanvasText;
+  }
+  .bb-inline-property-surface:focus-visible,
+  .bb-inline-property-surface:has(:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+}

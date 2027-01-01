@@ -1,0 +1,219 @@
+/* One continuous scroll-edge backdrop. The strongest filter extends from
+   the progressive ramp through the complete panel/clearance; the two weaker
+   layers remain fully opaque until the next layer is opaque, then taper out. No second tint or
+   constant-blur layer begins at the ramp boundary. */
+.bb-floating-backdrop-host {
+  --bb-fp-intensity: 1;
+  --bb-fp-edge-direction: to bottom;
+  --bb-fp-edge-bleed: 24px;
+  --bb-fp-side-mask: linear-gradient(
+    to right,
+    transparent,
+    black var(--bb-fp-edge-bleed),
+    black calc(100% - var(--bb-fp-edge-bleed)),
+    transparent
+  );
+}
+.bb-floating-backdrop-host[data-edge='top'] {
+  --bb-fp-edge-direction: to top;
+}
+.bb-floating-panel {
+  position: sticky;
+  bottom: var(--bb-floating-panel-offset, 0px);
+  z-index: 5;
+  min-width: 0;
+}
+.bb-floating-panel[data-position='fixed'] {
+  position: fixed;
+  inset-inline: 0;
+  margin-inline: auto;
+}
+.bb-floating-panel[data-edge='top'] {
+  top: var(--bb-floating-panel-offset, 0px);
+  bottom: auto;
+}
+.bb-floating-panel > .bb-floating-panel-surface {
+  position: relative;
+  padding: 12px;
+  box-shadow:
+    var(--bb-surface-elevation-soft),
+    0 -4px 16px rgb(0 0 0 / 0.14);
+}
+.bb-floating-panel[data-edge='top'] > .bb-floating-panel-surface {
+  box-shadow:
+    var(--bb-surface-elevation-soft),
+    0 4px 16px rgb(0 0 0 / 0.14);
+}
+
+/* The 64px ramp meets the opaque panel with a 6px overlap. Extend the same
+   backdrop to the viewport/scrollport edge, including any navigation gap. */
+.bb-floating-panel-edge {
+  position: absolute;
+  inset-inline: calc(-1 * min(var(--bb-fp-edge-bleed), max(0px, (100vw - 100%) / 2)));
+  top: -58px;
+  bottom: calc(-1 * var(--bb-floating-panel-offset, 0px));
+  pointer-events: none;
+}
+.bb-floating-backdrop-host[data-edge='top'] > .bb-floating-panel-edge {
+  top: calc(-1 * var(--bb-floating-panel-offset, 0px));
+  bottom: -58px;
+}
+.bb-floating-panel-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--bb-fp-edge-direction, to bottom),
+    transparent,
+    rgb(var(--bb-color-surface-1) / calc(0.18 * var(--bb-fp-intensity, 1))) 64px
+  );
+  mask-image: var(--bb-fp-side-mask);
+}
+.bb-floating-panel-edge > span {
+  display: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and
+  (mask-image: linear-gradient(transparent, black)) and (mask-composite: intersect) {
+  .bb-floating-panel-edge > span {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    top: var(--bb-fp-band-start);
+    height: var(--bb-fp-band-height);
+    -webkit-backdrop-filter: blur(calc(var(--bb-fp-band-radius) * var(--bb-fp-intensity, 1)));
+    backdrop-filter: blur(calc(var(--bb-fp-band-radius) * var(--bb-fp-intensity, 1)));
+    mask-image: var(--bb-fp-band-mask), var(--bb-fp-side-mask);
+    mask-composite: intersect;
+  }
+  /* Smoothstep-like opacity ramps reduce visible plateaus without extending
+     the 64px edge. Once inside the ramp, a fully covered blur stays in place
+     until the next tier is opaque; no sharp image reappears at a handoff. */
+  .bb-floating-panel-edge > span:nth-child(1) {
+    --bb-fp-band-start: 0px;
+    --bb-fp-band-height: 64px;
+    --bb-fp-band-radius: 3px;
+    --bb-fp-band-mask: linear-gradient(
+      var(--bb-fp-edge-direction, to bottom),
+      transparent,
+      rgb(0 0 0 / 0.05) 3px,
+      rgb(0 0 0 / 0.2) 8px,
+      rgb(0 0 0 / 0.5) 14px,
+      rgb(0 0 0 / 0.8) 20px,
+      rgb(0 0 0 / 0.95) 24px,
+      black 28px,
+      black 44px,
+      transparent
+    );
+  }
+  .bb-floating-panel-edge > span:nth-child(2) {
+    --bb-fp-band-start: 14px;
+    --bb-fp-band-height: 76px;
+    --bb-fp-band-radius: 7px;
+    --bb-fp-band-mask: linear-gradient(
+      var(--bb-fp-edge-direction, to bottom),
+      transparent,
+      rgb(0 0 0 / 0.06) 4px,
+      rgb(0 0 0 / 0.22) 9px,
+      rgb(0 0 0 / 0.5) 15px,
+      rgb(0 0 0 / 0.8) 21px,
+      rgb(0 0 0 / 0.95) 25px,
+      black 29px,
+      black 52px,
+      transparent
+    );
+  }
+  .bb-floating-panel-edge > span:nth-child(3) {
+    --bb-fp-band-start: 36px;
+    --bb-fp-band-height: auto;
+    --bb-fp-band-radius: 14px;
+    --bb-fp-band-mask: linear-gradient(
+      var(--bb-fp-edge-direction, to bottom),
+      transparent,
+      rgb(0 0 0 / 0.08) 4px,
+      rgb(0 0 0 / 0.25) 8px,
+      rgb(0 0 0 / 0.5) 14px,
+      rgb(0 0 0 / 0.75) 20px,
+      rgb(0 0 0 / 0.94) 25px,
+      black 28px
+    );
+    bottom: 0;
+  }
+  .bb-floating-backdrop-host[data-edge='top'] > .bb-floating-panel-edge > span {
+    top: auto;
+    bottom: var(--bb-fp-band-start);
+  }
+  .bb-floating-backdrop-host[data-edge='top'] > .bb-floating-panel-edge > span:nth-child(3) {
+    top: 0;
+  }
+}
+
+/* Navigation uses the same geometry and filters when it owns the scroll edge.
+   Its controls and existing glass surface remain independent of decoration. */
+.bb-floating-navigation__backdrop {
+  --bb-floating-panel-offset: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: max(0.75rem, env(safe-area-inset-left, 0px));
+  inset-inline-end: max(0.75rem, env(safe-area-inset-right, 0px));
+  margin-inline: auto;
+  max-width: 24rem;
+  pointer-events: none;
+}
+/* Full content-width is the default; allow centered content caps without
+   introducing a hard cutoff or forcing a full desktop-width compositor. */
+.bb-floating-backdrop-host[data-blur-width='full'] {
+  --bb-fp-full-width: min(100vw, var(--bb-floating-backdrop-max-width, 100vw));
+  --bb-fp-full-feather: clamp(0px, calc((100vw - var(--bb-fp-full-width)) / 2), 24px);
+  --bb-fp-side-mask: linear-gradient(
+    to right,
+    transparent,
+    black var(--bb-fp-full-feather),
+    black calc(100% - var(--bb-fp-full-feather)),
+    transparent
+  );
+}
+.bb-floating-backdrop-host[data-blur-width='full'] > .bb-floating-panel-edge {
+  inset-inline: auto;
+  left: 50%;
+  width: var(--bb-fp-full-width);
+  margin-left: calc(-1 * var(--bb-fp-full-width) / 2);
+}
+@media (min-width: 768px) {
+  .bb-floating-navigation__backdrop {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .bb-floating-panel-edge {
+    display: none;
+  }
+}
+
+/* Optional root-scroll fade: keep one continuous backdrop, varying only the
+   same shared intensity scalar used by the collapsing header. */
+@property --bb-bottom-edge-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.bb-floating-backdrop-host[data-fade-at-scroll-end] {
+  --bb-bottom-edge-progress: 0;
+  --bb-fp-intensity: var(--bb-bottom-edge-progress);
+}
+@keyframes bb-bottom-edge-fade {
+  from {
+    --bb-bottom-edge-progress: 1;
+  }
+  to {
+    --bb-bottom-edge-progress: 0;
+  }
+}
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 64px) {
+  .bb-floating-backdrop-host[data-fade-at-scroll-end] {
+    animation: bb-bottom-edge-fade linear both;
+    animation-duration: auto;
+    animation-timeline: scroll(root block);
+    animation-range: calc(100% - 64px) 100%;
+  }
+}

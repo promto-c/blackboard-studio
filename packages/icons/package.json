@@ -1,0 +1,58 @@
+{
+  "name": "@bb-studio/icons",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": false,
+  "description": "React icon components for Blackboard Studio and creative-tool interfaces.",
+  "keywords": [
+    "blackboard-studio",
+    "icons",
+    "react",
+    "creative-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promto-c/blackboard-studio.git",
+    "directory": "packages/icons"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --external react",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --external react --watch",
+    "typecheck": "node ../../scripts/typecheck-native.mjs --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "@types/react": "^19.3.0"
+  }
+}

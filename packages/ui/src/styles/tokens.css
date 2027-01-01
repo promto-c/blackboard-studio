@@ -1,0 +1,65 @@
+/* Canonical feedback palette: base tones are HEX, accent follows the active theme. */
+:root {
+  --bb-neutral-bg: #28282b;
+  --bb-neutral-fg: #d2d2d7;
+  /* Opt-in, slightly raised neutral action; distinct from static neutral badges. */
+  --bb-neutral-action-raised-bg: #34383b;
+  --bb-neutral-action-raised-bg-hover: #404549;
+  --bb-neutral-action-raised-fg: #e0e3e5;
+  --bb-neutral-action-raised-icon: #b4bec2;
+  /* Shared low-emphasis action treatments, independent of panel material. */
+  --bb-badge-ghost-hover-bg: rgb(255 255 255 / 0.06);
+  --bb-badge-dashed-bg: rgb(255 255 255 / 0.015);
+  --bb-badge-dashed-hover-bg: rgb(255 255 255 / 0.055);
+  --bb-badge-dashed-outline: rgb(255 255 255 / 0.12);
+  --bb-badge-dashed-outline-hover: rgb(255 255 255 / 0.18);
+  --bb-badge-dashed-outline-focus: rgb(255 255 255 / 0.24);
+  --bb-neutral-subdued-bg: #242123;
+  --bb-neutral-subdued-fg: #e5e5e5;
+  --bb-success-bg: #1f2b26;
+  --bb-success-fg: #c4dcca;
+  --bb-warning-bg: #30261e;
+  --bb-warning-bg-hover: #3a2e24;
+  --bb-warning-fg: #e0d1bc;
+  --bb-warning-fg-hover: #f0dfc8;
+  /* Approved warm warning hierarchy: body stays beige; actions/icons and status labels stand out. */
+  --bb-warning-emphasis-fg: color-mix(in srgb, var(--bb-warning-fg-hover) 65%, #fcd34d 35%);
+  --bb-warning-emphasis-fill: color-mix(in srgb, var(--bb-warning-emphasis-fg) 14%, transparent);
+  --bb-warning-outline: color-mix(in srgb, var(--bb-warning-emphasis-fg) 50%, transparent);
+  --bb-error-bg: #301f23;
+  --bb-error-fg: #e0c9cc;
+  --bb-info-bg: #202a32;
+  --bb-info-fg: #c8d7e1;
+  --bb-accent-bg: color-mix(in srgb, #222829 92%, rgb(var(--bb-color-accent-500)) 8%);
+  --bb-accent-fg: rgb(var(--bb-color-accent-100));
+  /* A tone is defined once. Solid surfaces keep its original color; opt-in Glass
+   * derives a perceptually brighter translucent tint from its own text color. */
+  --bb-glass-tone-lift: 20%;
+  /* A restrained chroma increase after lightness compensation, at fixed L/hue. */
+  --bb-glass-chroma-scale: 2;
+  --bb-glass-surface-alpha: 40%;
+  --bb-glass-hover-alpha: 40%;
+  --bb-glass-recessed-alpha: 75%;
+  /* Toasts share compensated color, not the embedded notice opacity lifecycle. */
+  --bb-toast-surface-alpha: 40%;
+  --bb-toast-surface-hover-alpha: 60%;
+  /* Neutral recessed depth has its own canonical color, not the warning tone. */
+  --bb-recessed-warm-bg: #211f1d;
+  /* Surface opacity is independent from the elevation shadow and is inherited
+   * from an explicit blurred-parent context when appropriate. */
+  --bb-elevated-surface-default-opacity: 0.035;
+  --bb-elevated-surface-subtle-opacity: 0.03;
+  --bb-elevated-surface-quiet-opacity: 0.02;
+  --bb-elevated-surface-blurred-opacity: 0.07;
+  --bb-elevated-surface-blurred-hover-opacity: 0.095;
+  --bb-recessed-panel-blurred-opacity: 0.55;
+  /* Elevation 3/5 with a transparent outer shadow; shared by feedback and editor islands. */
+  --bb-surface-elevation-soft: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 1px rgba(0, 0, 0, 0);
+  /* Modals retain greater separation than inline surfaces, without a visible rim. */
+  /* Preserve the original dark, translucent dialog fill (85% opacity). */
+  --bb-overlay-hud-bg: rgb(var(--bb-color-surface-2) / 0.78);
+  --bb-overlay-hud-emphasized-bg: rgb(var(--bb-color-surface-2) / 0.92);
+  --bb-dialog-surface-opacity: 0.85;
+  --bb-dialog-elevation:
+    var(--bb-surface-elevation-soft), 0 10px 26px rgb(var(--bb-color-contrast-low) / 0.2);
+}

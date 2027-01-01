@@ -1,0 +1,330 @@
+/* Shared text-entry surface in both Glass and Flat modes. Other control families
+ * retain their specialized chrome. Cursor motion only shifts the bloom horizontally;
+ * its vertical origin is always below the control, so it reads as inner ambient light. */
+@property --bb-input-bloom-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+/* Smoothly interpolate the top-center glint and lower corner falloff. */
+@property --bb-input-rim-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --bb-input-rim-top-strength {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0.325;
+}
+
+@property --bb-input-rim-left-strength {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0.325;
+}
+
+@property --bb-input-rim-right-strength {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0.325;
+}
+
+/* Shared search fields provide their own clear action instead of the browser's extra icon. */
+.bb-search-field > input[type='search']::-webkit-search-cancel-button {
+  display: none;
+}
+
+.bb-control-input.bb-text-input {
+  /* Reduce accent saturation, not brightness: bloom still uses 8% opacity. */
+  --bb-input-focus-tint: color-mix(in srgb, rgb(var(--bb-color-accent-300)) 78%, #b9c4c3);
+  --bb-input-focus-bloom: radial-gradient(
+    ellipse 76% 125% at var(--bb-input-bloom-x, 50%) 133%,
+    color-mix(in srgb, var(--bb-input-focus-tint) 8%, transparent),
+    transparent 79%
+  );
+  /* Unfocused hover: a neutral, border-only whisper without glass color or halo.
+   * The same pointer variables drive focused rim lighting, so no second tracker
+   * or wrapper is needed. 200% intensity and 70% / 111% spread
+   * retain the narrow 2px edge and original corner geometry. */
+  --bb-input-hover-edge:
+    radial-gradient(
+      ellipse 70% 2px at var(--bb-input-rim-x, 50%) 0%,
+      rgb(235 240 243 / calc(0.32 * var(--bb-input-rim-top-strength, 0.325))),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 70% 2px at var(--bb-input-rim-x, 50%) 100%,
+      rgb(232 236 240 / 0.18),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 2px 111% at 0% 100%,
+      rgb(235 240 243 / calc(0.2 * var(--bb-input-rim-left-strength, 0.325))),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 2px 111% at 100% 100%,
+      rgb(235 240 243 / calc(0.2 * var(--bb-input-rim-right-strength, 0.325))),
+      transparent 100%
+    );
+  /* Focused-hover rim ONLY: intensity 70%, radius 100%, ellipse shape 650%.
+   * Width factor = sqrt(6.5); height factor = 1 / sqrt(6.5).
+   * Tokens are limited to focused-hover gradients/shadows, not the focus bloom. */
+  --bb-input-focused-rim-intensity: 0.7;
+  --bb-input-focused-rim-width-scale: 2.5495097568;
+  --bb-input-focused-rim-height-scale: 0.3922322703;
+  --bb-input-rim-lights:
+    radial-gradient(
+      ellipse calc(38% * var(--bb-input-focused-rim-width-scale))
+        calc(20px * var(--bb-input-focused-rim-height-scale)) at var(--bb-input-rim-x, 50%) 0%,
+      rgb(
+        228 237 241 /
+          calc(
+            0.14 * var(--bb-input-rim-top-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse calc(52% * var(--bb-input-focused-rim-width-scale))
+        calc(52px * var(--bb-input-focused-rim-height-scale)) at var(--bb-input-rim-x, 50%) 0%,
+      rgb(
+        190 216 222 /
+          calc(
+            0.075 * var(--bb-input-rim-top-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse calc(38% * var(--bb-input-focused-rim-width-scale))
+        calc(20px * var(--bb-input-focused-rim-height-scale)) at var(--bb-input-rim-x, 50%) 100%,
+      rgb(213 195 173 / calc(0.12 * var(--bb-input-focused-rim-intensity))),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse calc(19px * var(--bb-input-focused-rim-width-scale))
+        calc(80% * var(--bb-input-focused-rim-height-scale)) at 0% 100%,
+      rgb(
+        165 216 203 /
+          calc(
+            0.15 * var(--bb-input-rim-left-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse calc(19px * var(--bb-input-focused-rim-width-scale))
+        calc(80% * var(--bb-input-focused-rim-height-scale)) at 100% 100%,
+      rgb(
+        166 198 225 /
+          calc(
+            0.15 * var(--bb-input-rim-right-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse calc(52% * var(--bb-input-focused-rim-width-scale))
+        calc(52px * var(--bb-input-focused-rim-height-scale)) at var(--bb-input-rim-x, 50%) 100%,
+      rgb(198 182 165 / calc(0.06 * var(--bb-input-focused-rim-intensity))),
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse calc(52px * var(--bb-input-focused-rim-width-scale))
+        calc(80% * var(--bb-input-focused-rim-height-scale)) at 0% 100%,
+      rgb(
+        145 204 191 /
+          calc(
+            0.08 * var(--bb-input-rim-left-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse calc(52px * var(--bb-input-focused-rim-width-scale))
+        calc(80% * var(--bb-input-focused-rim-height-scale)) at 100% 100%,
+      rgb(
+        150 185 219 /
+          calc(
+            0.08 * var(--bb-input-rim-right-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+      transparent 82%
+    );
+  --bb-input-rim-shadows:
+    inset -1px 0 0 rgb(164 196 218 / calc(0.037 * var(--bb-input-focused-rim-intensity))),
+    inset 0 -1px 0 rgb(208 191 173 / calc(0.028 * var(--bb-input-focused-rim-intensity))),
+    inset 1px 0 0 rgb(161 216 203 / calc(0.041 * var(--bb-input-focused-rim-intensity))),
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.025 * var(--bb-input-focused-rim-intensity))),
+    0 0 8px
+      rgb(
+        190 216 222 /
+          calc(
+            0.045 * var(--bb-input-rim-top-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      ),
+    0 0 8px rgb(198 182 165 / calc(0.035 * var(--bb-input-focused-rim-intensity))),
+    0 0 8px
+      rgb(
+        150 185 219 /
+          calc(
+            0.045 * var(--bb-input-rim-right-strength, 0.325) *
+              var(--bb-input-focused-rim-intensity)
+          )
+      ),
+    0 0 8px
+      rgb(
+        145 204 191 /
+          calc(
+            0.045 * var(--bb-input-rim-left-strength, 0.325) * var(--bb-input-focused-rim-intensity)
+          )
+      );
+  border: 0;
+  border-radius: 8px;
+  background: #121212;
+  color: #e5e7eb;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 rgb(255 255 255 / 0.035);
+  transition:
+    --bb-input-bloom-x 200ms ease,
+    --bb-input-rim-x 110ms ease-out,
+    --bb-input-rim-top-strength 110ms ease-out,
+    --bb-input-rim-right-strength 110ms ease-out,
+    --bb-input-rim-left-strength 110ms ease-out,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+/* Upper-center light fades continuously toward each top corner; bottom lighting
+ * and its softly colored lower corners stay exactly where they were. */
+.bb-control-input.bb-text-input:hover:not(:disabled):not(:focus) {
+  background: #161616;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bb-control-input.bb-text-input:hover:not(:disabled):not(:focus):not([aria-invalid='true']) {
+    background-image: var(--bb-input-hover-edge);
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 0 -1px 0 rgb(255 255 255 / 0.035),
+      inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  }
+}
+
+.bb-control-input.bb-text-input:focus {
+  border: 0;
+  outline: none;
+  background-color: #121212;
+  background-image: var(--bb-input-focus-bloom);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 color-mix(in srgb, var(--bb-input-focus-tint) 10%, transparent);
+}
+
+/* Keyboard navigation gets a legible but muted inner cue; never an exterior halo. */
+.bb-control-input.bb-text-input:focus-visible {
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 color-mix(in srgb, var(--bb-input-focus-tint) 20%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--bb-input-focus-tint) 16%, transparent);
+}
+
+/* The same pointer-following rim remains active on focus, layered above the
+ * original 76% / 8% bottom bloom without replacing the keyboard focus cue. */
+@media (hover: hover) and (pointer: fine) {
+  .bb-control-input.bb-text-input:focus:hover:not(:disabled):not([aria-invalid='true']) {
+    background-image: var(--bb-input-rim-lights), var(--bb-input-focus-bloom);
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 0 -1px 0 color-mix(in srgb, var(--bb-input-focus-tint) 10%, transparent),
+      var(--bb-input-rim-shadows);
+  }
+
+  .bb-control-input.bb-text-input:focus-visible:hover:not(:disabled):not([aria-invalid='true']) {
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 0 -1px 0 color-mix(in srgb, var(--bb-input-focus-tint) 20%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--bb-input-focus-tint) 16%, transparent),
+      var(--bb-input-rim-shadows);
+  }
+}
+
+/* Error feedback always takes precedence over the theme accent. */
+.bb-control-input.bb-text-input[aria-invalid='true'],
+.bb-control-input.bb-text-input[aria-invalid='true']:focus,
+.bb-control-input.bb-text-input[aria-invalid='true']:focus-visible {
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.28),
+    inset 0 -1px 0 rgb(248 113 113 / 0.32),
+    inset 0 0 0 1px rgb(248 113 113 / 0.34);
+}
+
+.bb-control-input.bb-text-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-control-input.bb-text-input {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bb-control-input.bb-text-input:focus {
+    background: #121212;
+  }
+
+  .bb-control-input.bb-text-input:hover:not(:disabled):not(:focus):not([aria-invalid='true']) {
+    background-image: none;
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 0 -1px 0 rgb(255 255 255 / 0.035);
+  }
+
+  .bb-control-input.bb-text-input:focus:hover:not(:disabled):not([aria-invalid='true']),
+  .bb-control-input.bb-text-input:focus-visible:hover:not(:disabled):not([aria-invalid='true']) {
+    background-image: none;
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 0 -1px 0 color-mix(in srgb, var(--bb-input-focus-tint) 10%, transparent);
+  }
+
+  .bb-control-input.bb-text-input:focus-visible:hover:not(:disabled):not([aria-invalid='true']) {
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.28),
+      inset 0 -1px 0 color-mix(in srgb, var(--bb-input-focus-tint) 20%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--bb-input-focus-tint) 16%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .bb-control-input.bb-text-input,
+  .bb-control-input.bb-text-input:hover,
+  .bb-control-input.bb-text-input:focus,
+  .bb-control-input.bb-text-input:focus-visible {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .bb-control-input.bb-text-input:hover:not(:disabled):not(:focus):not([aria-invalid='true']),
+  .bb-control-input.bb-text-input:focus:hover:not(:disabled):not([aria-invalid='true']),
+  .bb-control-input.bb-text-input:focus-visible:hover:not(:disabled):not([aria-invalid='true']) {
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .bb-control-input.bb-text-input:focus,
+  .bb-control-input.bb-text-input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}

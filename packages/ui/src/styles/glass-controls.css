@@ -1,0 +1,539 @@
+/* Typed surface-light variables interpolate instead of snapping between pointer samples. */
+@property --bb-rim-top-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.18;
+}
+
+@property --bb-rim-right-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.07;
+}
+
+@property --bb-rim-bottom-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.04;
+}
+
+@property --bb-rim-left-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.1;
+}
+
+@property --bb-rim-top-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.4px;
+}
+
+@property --bb-rim-right-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --bb-rim-bottom-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0.8px;
+}
+
+@property --bb-rim-left-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1.1px;
+}
+
+@property --bb-glow-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --bb-glow-y {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: -1px;
+}
+
+@property --bb-glow-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.1;
+}
+
+@property --bb-aberration-opacity {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.34;
+}
+
+@property --bb-aberration-top-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.045;
+}
+
+@property --bb-aberration-right-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.025;
+}
+
+@property --bb-aberration-bottom-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.018;
+}
+
+@property --bb-aberration-left-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.032;
+}
+
+@property --bb-light-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --bb-light-y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 20%;
+}
+
+/* Components declare their geometry through their own size and shape classes.
+ * Glass adds material and lighting, not dimensions that override those classes. */
+[data-component-style='glass'] .bb-control-input:not(.bb-text-input),
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface),
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface) {
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    --bb-rim-top-alpha 140ms ease-out,
+    --bb-rim-right-alpha 140ms ease-out,
+    --bb-rim-bottom-alpha 140ms ease-out,
+    --bb-rim-left-alpha 140ms ease-out,
+    --bb-rim-top-size 160ms ease-out,
+    --bb-rim-right-size 160ms ease-out,
+    --bb-rim-bottom-size 160ms ease-out,
+    --bb-rim-left-size 160ms ease-out,
+    --bb-glow-x 120ms ease-out,
+    --bb-glow-y 120ms ease-out,
+    --bb-glow-alpha 140ms ease-out,
+    --bb-aberration-opacity 140ms ease-out,
+    --bb-aberration-top-alpha 140ms ease-out,
+    --bb-aberration-right-alpha 140ms ease-out,
+    --bb-aberration-bottom-alpha 140ms ease-out,
+    --bb-aberration-left-alpha 140ms ease-out,
+    --bb-light-x 120ms ease-out,
+    --bb-light-y 120ms ease-out;
+}
+
+/* Recessed data-entry surfaces bend pointer light inward. */
+[data-component-style='glass'] .bb-control-input:not(.bb-text-input) {
+  --bb-rim-top-alpha: 0.14;
+  --bb-rim-right-alpha: 0.055;
+  --bb-rim-bottom-alpha: 0.035;
+  --bb-rim-left-alpha: 0.075;
+  --bb-rim-top-size: 1.2px;
+  --bb-rim-right-size: 0.9px;
+  --bb-rim-bottom-size: 0.8px;
+  --bb-rim-left-size: 1px;
+  --bb-aberration-top-alpha: 0.045;
+  --bb-aberration-right-alpha: 0.025;
+  --bb-aberration-bottom-alpha: 0.018;
+  --bb-aberration-left-alpha: 0.032;
+  --bb-recessed-rim:
+    inset 0 var(--bb-rim-top-size) 2px hsl(340 100% 68% / var(--bb-aberration-top-alpha)),
+    inset calc(var(--bb-rim-right-size) * -1) 0 2px
+      hsl(220 100% 68% / var(--bb-aberration-right-alpha)),
+    inset 0 calc(var(--bb-rim-bottom-size) * -1) 2px
+      hsl(165 100% 52% / var(--bb-aberration-bottom-alpha)),
+    inset var(--bb-rim-left-size) 0 2px hsl(285 100% 70% / var(--bb-aberration-left-alpha)),
+    inset 0 var(--bb-rim-top-size) 1px rgb(255 255 255 / var(--bb-rim-top-alpha)),
+    inset calc(var(--bb-rim-right-size) * -1) 0 1px rgb(255 255 255 / var(--bb-rim-right-alpha)),
+    inset 0 calc(var(--bb-rim-bottom-size) * -1) 1px rgb(255 255 255 / var(--bb-rim-bottom-alpha)),
+    inset var(--bb-rim-left-size) 0 1px rgb(255 255 255 / var(--bb-rim-left-alpha));
+}
+
+/* Action controls and dropdowns sit above their host surface. */
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface),
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface) {
+  --bb-rim-top-alpha: 0.18;
+  --bb-rim-right-alpha: 0.07;
+  --bb-rim-bottom-alpha: 0.04;
+  --bb-rim-left-alpha: 0.1;
+  --bb-rim-top-size: 1.4px;
+  --bb-rim-right-size: 1px;
+  --bb-rim-bottom-size: 0.8px;
+  --bb-rim-left-size: 1.1px;
+  --bb-glow-x: 0px;
+  --bb-glow-y: -1px;
+  --bb-glow-alpha: 0.1;
+  --bb-light-x: 50%;
+  --bb-light-y: 20%;
+  --bb-aberration-opacity: 0.34;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.11) !important;
+  background:
+    radial-gradient(42% 84% at 102% 52%, rgb(255 255 255 / 0.055), transparent 76%),
+    radial-gradient(
+      120% 190% at 50% 180%,
+      rgb(var(--bb-color-accent-300) / 0.045),
+      transparent 58%
+    ),
+    rgb(255 255 255 / 0.058) !important;
+  backdrop-filter: blur(14px) saturate(135%) brightness(0.98);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 1px 0 0 rgb(255 255 255 / 0.055),
+    inset 0 -1px 0 rgb(0 0 0 / 0.32),
+    0 1px 0 rgb(255 255 255 / 0.035),
+    0 4px 8px rgb(0 0 0 / 0.24),
+    0 10px 24px rgb(0 0 0 / 0.08);
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface)::before,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(255 255 255 / var(--bb-rim-top-alpha)) 0,
+      transparent var(--bb-rim-top-size)
+    ),
+    linear-gradient(
+      to left,
+      rgb(255 255 255 / var(--bb-rim-right-alpha)) 0,
+      transparent var(--bb-rim-right-size)
+    ),
+    linear-gradient(
+      to top,
+      rgb(255 255 255 / var(--bb-rim-bottom-alpha)) 0,
+      transparent var(--bb-rim-bottom-size)
+    ),
+    linear-gradient(
+      to right,
+      rgb(255 255 255 / var(--bb-rim-left-alpha)) 0,
+      transparent var(--bb-rim-left-size)
+    );
+  mix-blend-mode: screen;
+  filter: drop-shadow(
+    var(--bb-glow-x) var(--bb-glow-y) 4px rgb(255 255 255 / var(--bb-glow-alpha))
+  );
+  opacity: 0.9;
+  transition:
+    opacity 180ms ease,
+    filter 100ms linear;
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface)::after,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface)::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 3px -1px 4px hsl(340 100% 68% / 0.76),
+    inset -3px 1px 4px hsl(220 100% 68% / 0.72),
+    inset 1px 3px 4px hsl(165 100% 52% / 0.56);
+  mask-image: radial-gradient(
+    ellipse 68% 170% at var(--bb-light-x) var(--bb-light-y),
+    black 0%,
+    transparent 74%
+  );
+  opacity: var(--bb-aberration-opacity);
+  mix-blend-mode: screen;
+  transition: opacity 120ms linear;
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface):hover,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):hover {
+  border-color: rgb(255 255 255 / 0.2) !important;
+  background:
+    radial-gradient(42% 84% at 102% 52%, rgb(255 255 255 / 0.075), transparent 76%),
+    radial-gradient(120% 190% at 50% 180%, rgb(var(--bb-color-accent-300) / 0.07), transparent 60%),
+    rgb(255 255 255 / 0.078) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 1px 0 0 rgb(255 255 255 / 0.07),
+    inset 0 -1px 0 rgb(0 0 0 / 0.32),
+    0 1px 0 rgb(255 255 255 / 0.04),
+    0 6px 12px rgb(0 0 0 / 0.28),
+    0 14px 28px rgb(0 0 0 / 0.09);
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface):hover::before,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):hover::before {
+  opacity: 1;
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface):active,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):active {
+  box-shadow:
+    inset 0 3px 7px rgb(0 0 0 / 0.34),
+    inset 0 1px 1px rgb(0 0 0 / 0.22),
+    inset 0 -2px 2px rgb(255 255 255 / 0.11),
+    inset 2px 0 2px rgb(0 0 0 / 0.1),
+    inset -1px 0 1px rgb(255 255 255 / 0.045),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 2px 3px rgb(0 0 0 / 0.12);
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface):active::before,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):active::before {
+  filter: drop-shadow(0 1px 2px rgb(255 255 255 / 0.1));
+  opacity: 0.68;
+}
+
+[data-component-style='glass'] .bb-control-button:not(.bb-action-surface):active::after,
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):active::after {
+  opacity: 0.24;
+}
+
+/* Dropdown triggers share a recessed glass plane. */
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface) {
+  border-color: rgb(255 255 255 / 0.14) !important;
+  background:
+    radial-gradient(115% 180% at 50% 180%, rgb(var(--bb-color-accent-300) / 0.06), transparent 60%),
+    rgb(255 255 255 / 0.072) !important;
+  box-shadow:
+    inset 0 3px 6px rgb(0 0 0 / 0.32),
+    inset 0 1px 1px rgb(0 0 0 / 0.18),
+    inset 0 -2px 2px rgb(255 255 255 / 0.1),
+    inset 1px 0 2px rgb(0 0 0 / 0.08),
+    inset -1px 0 1px rgb(255 255 255 / 0.04),
+    0 1px 1px rgb(0 0 0 / 0.28);
+}
+
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):hover {
+  border-color: rgb(255 255 255 / 0.18) !important;
+  background:
+    radial-gradient(
+      115% 180% at 50% 180%,
+      rgb(var(--bb-color-accent-300) / 0.075),
+      transparent 60%
+    ),
+    rgb(255 255 255 / 0.082) !important;
+  box-shadow:
+    inset 0 3px 6px rgb(0 0 0 / 0.32),
+    inset 0 1px 1px rgb(0 0 0 / 0.18),
+    inset 0 -2px 2px rgb(255 255 255 / 0.11),
+    inset 1px 0 2px rgb(0 0 0 / 0.08),
+    inset -1px 0 1px rgb(255 255 255 / 0.045),
+    0 1px 1px rgb(0 0 0 / 0.28);
+}
+
+[data-component-style='glass'] .bb-split-control:not(.bb-action-surface) .bb-dropdown-trigger {
+  z-index: 10;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+[data-component-style='glass'] .bb-split-control-separator {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.04),
+    rgb(255 255 255 / 0.16),
+    rgb(255 255 255 / 0.04)
+  );
+  box-shadow:
+    1px 0 0 rgb(0 0 0 / 0.24),
+    0 0 4px rgb(255 255 255 / 0.035);
+  opacity: 0.72;
+  transition: opacity 140ms ease;
+}
+
+[data-component-style='glass']
+  .bb-split-control:not(.bb-action-surface):hover
+  .bb-split-control-separator {
+  opacity: 1;
+}
+
+[data-component-style='glass'] .bb-dropdown-trigger:not(.bb-action-surface)[aria-expanded='true'] {
+  border-color: rgb(var(--bb-color-accent-200) / 0.28) !important;
+  background:
+    radial-gradient(
+      115% 190% at 108% 145%,
+      rgb(var(--bb-color-accent-300) / 0.14),
+      transparent 62%
+    ),
+    rgb(255 255 255 / 0.09) !important;
+  box-shadow:
+    inset 0 3px 6px rgb(0 0 0 / 0.3),
+    inset 0 1px 1px rgb(0 0 0 / 0.16),
+    inset 0 -2px 2px rgb(var(--bb-color-accent-200) / 0.14),
+    inset -1px 0 1px rgb(var(--bb-color-accent-200) / 0.12),
+    inset 1px 0 2px rgb(0 0 0 / 0.07),
+    0 1px 1px rgb(0 0 0 / 0.28);
+}
+
+[data-component-style='glass']
+  .bb-dropdown-trigger:not(.bb-action-surface)[aria-expanded='true']::before {
+  background: radial-gradient(
+    48% 95% at 102% 66%,
+    rgb(var(--bb-color-accent-200) / 0.18),
+    transparent 72%
+  );
+  filter: none;
+  opacity: 1;
+}
+
+[data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface):focus-visible {
+  border-color: rgb(var(--bb-color-accent-200) / 0.24) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--bb-color-accent-200) / 0.16),
+    inset 0 3px 6px rgb(0 0 0 / 0.3),
+    inset 0 1px 1px rgb(0 0 0 / 0.16),
+    inset 0 -2px 2px rgb(var(--bb-color-accent-200) / 0.12),
+    0 1px 1px rgb(0 0 0 / 0.28) !important;
+}
+
+[data-component-style='glass']
+  .bb-dropdown-trigger:not(.bb-action-surface)[aria-expanded='true']:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--bb-color-accent-200) / 0.16),
+    inset 0 3px 6px rgb(0 0 0 / 0.28),
+    inset 0 1px 1px rgb(0 0 0 / 0.15),
+    inset 0 -2px 2px rgb(var(--bb-color-accent-200) / 0.16),
+    inset -1px 0 1px rgb(var(--bb-color-accent-200) / 0.14),
+    0 1px 1px rgb(0 0 0 / 0.28) !important;
+}
+
+/* A split control is one glass object; its children are interaction zones. */
+[data-component-style='glass'] .bb-split-control:not(.bb-action-surface) .bb-dropdown-trigger,
+[data-component-style='glass'] .bb-split-control:not(.bb-action-surface) .bb-split-control-action {
+  border: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+
+[data-component-style='glass']
+  .bb-split-control:not(.bb-action-surface)
+  .bb-dropdown-trigger::before,
+[data-component-style='glass']
+  .bb-split-control:not(.bb-action-surface)
+  .bb-dropdown-trigger::after {
+  content: none;
+}
+
+[data-component-style='glass'] .bb-split-control:not(.bb-action-surface):focus-within {
+  border-color: rgb(var(--bb-color-accent-200) / 0.24) !important;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--bb-color-accent-200) / 0.16),
+    inset 0 3px 6px rgb(0 0 0 / 0.3),
+    inset 0 1px 1px rgb(0 0 0 / 0.16),
+    inset 0 -2px 2px rgb(var(--bb-color-accent-200) / 0.12),
+    0 1px 1px rgb(0 0 0 / 0.28) !important;
+}
+
+[data-component-style='glass']
+  .bb-split-control:not(.bb-action-surface):has(
+    .bb-dropdown-trigger:not(.bb-action-surface)[aria-expanded='true']
+  ) {
+  border-color: rgb(var(--bb-color-accent-200) / 0.28) !important;
+  background:
+    radial-gradient(
+      115% 190% at 108% 145%,
+      rgb(var(--bb-color-accent-300) / 0.14),
+      transparent 62%
+    ),
+    rgb(255 255 255 / 0.09) !important;
+  box-shadow:
+    inset 0 3px 6px rgb(0 0 0 / 0.3),
+    inset 0 1px 1px rgb(0 0 0 / 0.16),
+    inset 0 -2px 2px rgb(var(--bb-color-accent-200) / 0.14),
+    inset -1px 0 1px rgb(var(--bb-color-accent-200) / 0.12),
+    inset 1px 0 2px rgb(0 0 0 / 0.07),
+    0 1px 1px rgb(0 0 0 / 0.28);
+}
+
+/* Data-entry controls are sockets cut into the host surface. */
+[data-component-style='glass'] .bb-control-input:not(.bb-text-input) {
+  border: 1px solid rgb(255 255 255 / 0.075) !important;
+  background:
+    radial-gradient(
+      100% 170% at 100% 170%,
+      rgb(var(--bb-color-accent-300) / 0.025),
+      transparent 60%
+    ),
+    rgb(18 18 18 / 0.52) !important;
+  backdrop-filter: blur(8px) saturate(115%);
+  box-shadow:
+    var(--bb-recessed-rim),
+    inset 0 3px 6px rgb(0 0 0 / 0.38),
+    inset 0 1px 1px rgb(0 0 0 / 0.42),
+    inset 0 -1px 0 rgb(255 255 255 / 0.065),
+    0 1px 0 rgb(255 255 255 / 0.018);
+}
+
+[data-component-style='glass'] .bb-control-input:not(.bb-text-input):hover {
+  border-color: rgb(255 255 255 / 0.12) !important;
+  background:
+    radial-gradient(
+      100% 170% at 100% 170%,
+      rgb(var(--bb-color-accent-300) / 0.04),
+      transparent 60%
+    ),
+    rgb(21 21 21 / 0.54) !important;
+}
+
+[data-component-style='glass'] .bb-control-input:not(.bb-text-input):focus {
+  border-color: rgb(var(--bb-color-accent-200) / 0.12) !important;
+  background:
+    radial-gradient(
+      110% 180% at 100% 170%,
+      rgb(var(--bb-color-accent-300) / 0.085),
+      transparent 62%
+    ),
+    rgb(22 22 22 / 0.56) !important;
+  box-shadow:
+    var(--bb-recessed-rim),
+    inset 0 2px 5px rgb(0 0 0 / 0.32),
+    inset 0 0 0 1px rgb(var(--bb-color-accent-300) / 0.18),
+    inset 0 1px 0 rgb(var(--bb-color-accent-100) / 0.28),
+    inset 1px 0 0 rgb(var(--bb-color-accent-200) / 0.09),
+    inset -1px 0 0 rgb(var(--bb-color-accent-300) / 0.13),
+    inset 0 0 14px rgb(var(--bb-color-accent-400) / 0.1) !important;
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  [data-component-style='glass'] .bb-control-input:not(.bb-text-input),
+  [data-component-style='glass'] .bb-control-button:not(.bb-action-surface),
+  [data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface) {
+    background: rgb(var(--bb-color-surface-3) / 0.98) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-component-style='glass'] .bb-control-input:not(.bb-text-input),
+  [data-component-style='glass'] .bb-control-button:not(.bb-action-surface),
+  [data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface) {
+    backdrop-filter: none;
+    background: rgb(var(--bb-color-surface-3)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component-style='glass'] .bb-control-input:not(.bb-text-input),
+  [data-component-style='glass'] .bb-control-button:not(.bb-action-surface),
+  [data-component-style='glass'] .bb-dropdown-surface:not(.bb-action-surface) {
+    transform: none !important;
+    transition-duration: 0.01ms;
+  }
+}
