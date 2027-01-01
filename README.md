@@ -23,8 +23,7 @@ the computational and file-format libraries remain independently usable.
 | Renderer, media, color, types, editor controls, tracking, data, interchange and engine libraries | Application foundations                      | Internal; not included                                                                   |
 | Blackboard Studio application                                                                    | Creative-tool interface                      | Application source not included                                                          |
 
-Applications can consume Icons directly or use UI. Published computational and
-file-format packages have their own repositories and are not vendored here.
+Libraries can be used independently.
 
 ## Design system
 

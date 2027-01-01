@@ -5,9 +5,8 @@
 
 [Source on GitHub](https://github.com/promto-c/blackboard-studio/tree/main/packages/ui)
 
-Accessible, domain-neutral React controls used by Blackboard Studio and other creative-tool
-interfaces. Components ship with compiled CSS and do not require Blackboard Studio application state,
-Tailwind configuration, or source scanning.
+Accessible React components for creative-tool interfaces, with compiled CSS ready to use in React
+applications. No Tailwind setup required.
 
 ## Component previews
 
@@ -21,7 +20,7 @@ A sample settings layout assembled from library controls.
 
 ## Setup
 
-Once published, install the packages in your React 19 application:
+Install the packages in your React 19 application:
 
 ```bash
 npm install @bb-studio/ui @bb-studio/icons

@@ -9,7 +9,7 @@ React icon components used by Blackboard Studio and other creative-tool interfac
 
 ## Installation
 
-Once published, install the package in your React 19 application:
+Install the package in your React 19 application:
 
 ```bash
 npm install @bb-studio/icons
