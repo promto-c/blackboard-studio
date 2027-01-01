@@ -26,6 +26,9 @@
 }
 .bb-collapsing-header__actions {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   flex: none;
   margin-inline-start: auto;
 }
@@ -118,11 +121,6 @@
 
 /* A compact header uses one permanent inline navigation row, preserving
    vertical room in short or wide workspaces. */
-.bb-collapsing-header[data-navigation-layout='compact'] .bb-collapsing-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
 .bb-collapsing-header[data-navigation-layout='compact'] .bb-collapsing-header__navigation {
   display: block;
   width: 10.5rem;

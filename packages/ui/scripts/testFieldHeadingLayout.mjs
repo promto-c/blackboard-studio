@@ -16,9 +16,12 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
   AccentColorPicker,
+  BadgeButton,
+  CollapsingHeader,
   CollapsibleSection,
   Field,
   FieldHeader,
+  IconButton,
   Switch,
 } from '../dist/index.js';
 
@@ -186,6 +189,32 @@ const accentFixtures = accentWidths
   )
   .join('\n');
 
+// Badge and icon controls must have the same centerline and spacing in both header modes.
+const headerFixtures = ['responsive', 'compact']
+  .map((navigationLayout) =>
+    renderToStaticMarkup(
+      create(
+        CollapsingHeader,
+        {
+          className: 'header-fixture',
+          navigationLayout,
+          style: { width: 340 },
+          actions: [
+            create(BadgeButton, { key: 'install', size: 'lg' }, 'Install app'),
+            create(IconButton, {
+              key: 'settings',
+              icon: () => create('svg', { viewBox: '0 0 16 16' }),
+              size: 'lg',
+              'aria-label': 'Preferences',
+            }),
+          ],
+        },
+        'App',
+      ),
+    ),
+  )
+  .join('\n');
+
 const measure = String.raw`
 (function () {
   const results = [...document.querySelectorAll('.layout-fixture')].map((fixture) => {
@@ -242,7 +271,16 @@ const measure = String.raw`
       noOverflow: fixture.scrollWidth <= fixture.clientWidth + 1,
     };
   });
-  document.getElementById('layout-results').textContent = JSON.stringify({ results, disclosure, accent });
+  const headers = [...document.querySelectorAll('.header-fixture')].map((fixture) => {
+    const [install, settings] = [...fixture.querySelectorAll('button')]
+      .map((button) => button.getBoundingClientRect());
+    return {
+      mode: fixture.dataset.navigationLayout,
+      centerDelta: Math.abs((install.top + install.bottom - settings.top - settings.bottom) / 2),
+      gap: settings.left - install.right,
+    };
+  });
+  document.getElementById('layout-results').textContent = JSON.stringify({ results, disclosure, accent, headers });
 })();
 `;
 
@@ -254,6 +292,7 @@ const html = [
   fixtures,
   disclosureFixtures,
   accentFixtures,
+  headerFixtures,
   '<pre id="layout-results"></pre><script>' + measure + '</script>',
   '</body></html>',
 ].join('\n');
@@ -284,7 +323,7 @@ try {
   const match = chrome.stdout.match(/<pre id="layout-results">([^<]*)<\/pre>/);
   if (!match) throw new Error('Chromium did not return field-heading layout measurements.');
 
-  const { results: measurements, disclosure, accent } = JSON.parse(match[1]);
+  const { results: measurements, disclosure, accent, headers } = JSON.parse(match[1]);
   const failures = [];
   for (const testCase of cases) {
     const item = measurements.find((entry) => entry.id === testCase.id);
@@ -322,14 +361,21 @@ try {
     }
   }
 
+  for (const header of headers) {
+    if (header.centerDelta > 0.5 || Math.abs(header.gap - 8) > 0.5) {
+      failures.push('Header action geometry: ' + JSON.stringify(header));
+    }
+  }
+
   if (failures.length) {
     throw new Error(
       'Shared control layout failed:\n' +
         failures.join('\n') +
         '\n' +
-        JSON.stringify({ measurements, disclosure, accent }, null, 2),
+        JSON.stringify({ measurements, disclosure, accent, headers }, null, 2),
     );
   }
+  process.stdout.write('Chromium header action geometry: ' + headers.length + ' modes passed.\n');
   process.stdout.write('Chromium accent palette: ' + accent.length + ' container widths passed.\n');
   process.stdout.write('Chromium field-heading layout: ' + cases.length + ' cases passed.\n');
   process.stdout.write(
